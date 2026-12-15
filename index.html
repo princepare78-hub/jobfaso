@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobFaso · Emplois, stages et missions au Burkina Faso</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a52">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Emplois, stages, missions, apprentissage et petits boulots partout au Burkina Faso. Les candidats consultent gratuitement et paient les frais de candidature avant l’envoi du CV.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JobFaso : le travail à portée de main">
+<meta property="og:description" content="Emplois, stages, missions et petits boulots au Burkina Faso. Consultez les offres gratuitement.">
+<meta property="og:image" content="https://princepare78-hub.github.io/jobfaso/icon-512.png">
+<style>
+:root{--navy:#0f2a52;--navy2:#17386b;--blue:#2563eb;--blue-d:#1d4ed8;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--ok:#15803d;--red:#b91c1c;--r:12px}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--navy)}
+.logo i{font-style:normal;background:var(--blue);color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem}
+.logo b{color:var(--blue)}
+.burger{background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--navy);padding:4px 8px}
+.drop{display:none;position:sticky;top:62px;z-index:29;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 12px}
+.drop.open{display:block}
+.drop a{display:block;padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+.foot a{text-decoration:underline}
+h1{font-size:1.7rem;line-height:1.2;margin-bottom:6px}
+h2{font-size:1.2rem;margin:22px 0 10px}
+.sub,.meta{color:var(--muted)}.sub{margin-bottom:14px}.meta{font-size:.9rem}
+.hero{margin:-20px -16px 0;padding:30px 16px 90px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-90px;top:-60px;width:380px;height:380px;border-radius:50%;border:70px solid rgba(255,255,255,.05)}
+.hero>*{position:relative}
+.hero .badge{display:inline-flex;gap:6px;border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:99px;font-size:.88rem}
+.hero h1{font-size:2.3rem;line-height:1.1;margin:18px 0 12px;font-weight:800}
+.hero p{color:#cbd5e1;max-width:520px}
+.search{position:relative;z-index:2;background:#fff;border-radius:18px;padding:14px;margin:-60px 0 16px;box-shadow:0 12px 30px rgba(15,42,82,.18)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#f8fafc;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.search>*+*{margin-top:8px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;padding:13px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.btn:hover{background:var(--blue-d)}
+.btn.wa{background:#16a34a}.btn.line{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn.sm{padding:8px 12px;font-size:.88rem}.btn.full{width:100%;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>div{flex:1;min-width:140px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--navy);color:#fff;border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:1.8rem;line-height:1.1}.stat span{font-size:.82rem;color:#cbd5e1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-weight:600;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.job{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.job-h{display:flex;gap:12px;align-items:center}
+.lg{flex:none;width:44px;height:44px;border-radius:10px;background:#dbeafe;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.job-t{flex:1;min-width:0}.job-t b{display:block}.job-t span{color:var(--muted);font-size:.9rem}
+.job-m{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 4px;font-size:.88rem;color:var(--muted)}
+.job-f{font-size:.8rem;color:var(--muted)}
+.tag{background:#e0e7ff;color:#3730a3;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.tag.new{background:#dcfce7;color:var(--ok)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:.92rem}
+.msg.ok{background:#dcfce7;color:#166534}.msg.err{background:#fee2e2;color:var(--red)}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.grow{flex:1;min-width:0}.grow b{display:block}
+.st{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+.st.ok{background:#dcfce7;color:var(--ok)}.st.wait{background:#fef3c7;color:#92400e}.st.late{background:#fee2e2;color:var(--red)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.cta-bar .btn{flex:1;padding:12px 6px;font-size:.95rem}
+.txt{white-space:pre-line}
+@media(min-width:700px){.hero h1{font-size:3rem}.search{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}.search>*+*{margin-top:0}}
+.cw{position:relative}
+.fav{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.15rem;line-height:1;cursor:pointer;color:var(--ink);z-index:2}
+.fav.on{color:#dc2626}
+.job-h{padding-right:40px}
+.tag.star{background:#fef3c7;color:#92400e}
+.tag.ok{background:#dcfce7;color:var(--ok)}
+.job.feat{border-color:#f59e0b;background:#fffdf5}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--ink);font-size:.95rem}
+.chk input{width:auto}
+.cv h3{margin:14px 0 4px;color:var(--navy);font-size:1rem;border-bottom:2px solid var(--blue);padding-bottom:2px}
+.cv p{white-space:pre-line}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+:root{--bg:#fff}
+.top{gap:12px}
+.hbtns{display:flex;align-items:center;gap:6px;margin-left:auto}
+.hnav{display:none;gap:22px;font-weight:600;color:var(--navy)}
+@media(min-width:760px){.hnav{display:flex;margin-left:auto}.hbtns{margin-left:0}.burger{display:none}}
+.hero{padding-bottom:190px}
+.hero-art{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;opacity:.95}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero.has-photo{background:linear-gradient(rgba(15,42,82,.78),rgba(15,42,82,.9)),var(--hero-img) center/cover,var(--navy)}
+.hero.has-photo .hero-art{display:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.seg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:99px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.search .seg{margin-top:0}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.cat:nth-child(5){grid-column:1/-1}
+.cat-i{width:46px;height:46px;border-radius:50%;background:#dbeafe;color:var(--blue);display:grid;place-items:center;margin-bottom:4px}
+.cat b{font-size:1rem}
+.access{display:grid;grid-template-columns:1fr;gap:12px}
+.acc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.acc b{font-size:1.15rem;color:var(--navy)}
+.acc p{color:var(--muted);flex:1}
+.acc.dark{background:var(--navy);border-color:var(--navy)}.acc.dark b{color:#fff}.acc.dark p{color:#cbd5e1}
+@media(min-width:700px){.cats{grid-template-columns:repeat(5,1fr)}.cat:nth-child(5){grid-column:auto}.access{grid-template-columns:1fr 1fr}.hero-art{height:190px}.hero{padding-bottom:210px}
+  .search{grid-template-columns:2fr 1fr auto}.search .seg{grid-column:1/-1}}
+.adm-top{background:var(--navy);color:#fff;padding:12px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adm-top span{flex:1;font-size:.85rem;opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.adm-tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tabs a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.adm-tabs a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{font-size:1.7rem;line-height:1.1;color:var(--navy)}.kpi span{font-size:.82rem;color:var(--muted)}
+.kpi.hot{border-color:#f59e0b;background:#fffbeb}
+.hb{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.hb div{background:#e2e8f0;border-radius:99px;height:10px;overflow:hidden}.hb i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.hb b{text-align:right}
+.bars{display:flex;gap:6px;height:120px;margin-top:8px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}
+.track{flex:1;display:flex;align-items:flex-end;width:100%}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:2px}
+.bcol span{font-size:.62rem;color:var(--muted)}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><a href="#/" class="logo"><i>J</i><span>JOB<b>FASO</b></span></a><nav class="hnav" id="hnav"></nav><div class="hbtns"><a class="btn sm" id="hlogin" href="#/connexion">Connexion</a><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+<nav class="drop" id="menu"></nav>
+<main id="app"></main>
+<footer class="foot" id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const CFG = {
+  SUPABASE_URL: 'https://bvjzqhmogmirccpjrqxm.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_VG907O11q9J13uH2Xxl3Ow_cxYEE3n8',
+  WHATSAPP: '22654912860',
+  NAME: 'JobFaso',
+  PAY_OPERATOR: 'Orange Money',
+  PAY_NUMBER: '22654912860',
+  PRICES: { 7: 5000, 30: 15000 },
+  HERO_IMAGE: 'hero.jpg'
+};
+const $ = (s) => document.querySelector(s);
+const app = $('#app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (t, ok = true) => t ? `<div class="msg ${ok ? 'ok' : 'err'}">${esc(t)}</div>` : '';
+const fmtDate = (d) => new Date(d).toLocaleDateString('fr-FR');
+const waNum = (v) => { const d = String(v || '').replace(/\D/g, ''); return d.length === 8 ? '226' + d : d; };
+const wa = (t, n = CFG.WHATSAPP) => `https://wa.me/${waNum(n)}?text=${encodeURIComponent(t)}`;
+const REGIONS = ['Boucle du Mouhoun', 'Cascades', 'Centre', 'Centre-Est', 'Centre-Nord', 'Centre-Ouest', 'Centre-Sud', 'Est', 'Hauts-Bassins', 'Nord', 'Plateau-Central', 'Sahel', 'Sud-Ouest'];
+const TYPES = { emploi:'Emploi', stage:'Stage', mission:'Mission', apprentissage:'Apprentissage', petit_boulot:'Petit boulot' };
+const TYPES_PL = { emploi:'Emplois', stage:'Stages', mission:'Missions', apprentissage:'Apprentissage', petit_boulot:'Petits boulots' };
+const SECTORS = ['Commerce', 'BTP / Construction', 'Agriculture', 'Santé', 'Éducation', 'Transport / Logistique', 'Informatique / Télécoms', 'Restauration / Hôtellerie', 'Banque / Assurance', 'Administration', 'Industrie / Mines', 'Services / Autres'];
+const APP_STATUS = { new:'Nouvelle', shortlisted:'Retenue', rejected:'Non retenue' };
+const APPROVAL = { pending:'⏳ En attente de validation', approved:'✔ Publiée', rejected:'✖ Refusée' };
+const ROLE = { candidate:'Candidat', recruiter:'Recruteur', admin:'Administrateur' };
+const opts = (arr, sel) => arr.map((x) => `<option ${x === sel ? 'selected' : ''}>${esc(x)}</option>`).join('');
+const isNew = (j) => Date.now() - new Date(j.created_at).getTime() < 7 * 864e5;
+const alive = (j) => !j.deadline || new Date(j.deadline + 'T23:59:59') >= new Date();
+const jobSalary = (j) => Number(j.salary_monthly || String(j.salary || '').replace(/[^0-9]/g, '') || 0);
+const applicationFee = (salary) => salary < 100000 ? 1000 : salary < 150000 ? 2000 : salary < 200000 ? 3000 : 5000;
+const moneyFCFA = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' FCFA';
+
+$('#foot').innerHTML = `<a href="#/apropos">À propos et contact</a> · <a href="#/publier">Publier une offre</a> · <a href="#/admin">Administration</a><br>© ${new Date().getFullYear()} ${esc(CFG.NAME)} · version 4`;
+$('#burger').addEventListener('click', () => $('#menu').classList.toggle('open'));
+if (CFG.SUPABASE_URL.startsWith('COLLEZ')) {
+  app.innerHTML = msg('Configuration manquante : renseignez CFG en haut du fichier index.html (URL et clé Supabase).', false);
+  throw new Error('config');
+}
+const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY);
+
+let me = { user: null, role: null }, flash = '', returnHash = '', jobs = null, shown = 12;
+let filters = { q:'', region:'', type:'', sector:'' };
+
+/* ---------- Session ---------- */
+sb.auth.onAuthStateChange((ev, session) => {
+  if (ev === 'PASSWORD_RECOVERY') setTimeout(newPassword, 0);
+  if (ev === 'SIGNED_OUT') { me = { user: null, role: null }; saved = []; }
+  if (ev === 'SIGNED_IN' && session?.user?.id !== me.user?.id) setTimeout(refreshMe, 0);
+});
+function goLogin() { returnHash = location.hash || '#/'; location.hash = '#/connexion'; }
+function goRegister(role) { returnHash = location.hash || '#/'; location.hash = '#/inscription' + (role === 'recruiter' ? '/recruteur' : ''); }
+function denyPage(text) {
+  app.innerHTML = `<div class="panel"><h1>Accès réservé</h1><p style="margin:8px 0 14px">${text}</p><a class="btn" href="#/compte">Mon compte</a></div>`;
+}
+
+/* ---------- Offres ---------- */
+function applyFilters() {
+  const f = filters, q = f.q.trim().toLowerCase();
+  return (jobs || []).filter((j) => (!f.region || j.region === f.region) && (!f.type || j.type === f.type) && (!f.sector || j.sector === f.sector)
+    && (!q || `${j.title} ${j.company} ${j.city || ''} ${j.sector || ''} ${j.description || ''}`.toLowerCase().includes(q)));
+}
+function setType(t) { filters = { q:'', region:'', type:t, sector:'' }; location.hash = '#/offres'; if (location.hash === '#/offres') route(); }
+
+function paintOffers() {
+  if (!$('#list')) return;
+  const arr = applyFilters();
+  $('#cnt').textContent = `${arr.length} offre(s)`;
+  $('#list').innerHTML = arr.length ? `<div class="grid">${arr.slice(0, shown).map(jobCard).join('')}</div>
+    ${arr.length > shown ? '<button class="btn line full" onclick="shown+=12;paintOffers()">Voir plus d\'offres</button>' : ''}`
+    : '<p class="meta">Aucune offre ne correspond. Modifiez votre recherche.</p>';
+}
+
+function shareJob(title) {
+  const url = location.href;
+  if (navigator.share) navigator.share({ title, text: title, url }).catch(() => {});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(title + ' ' + url), '_blank');
+}
+
+/* ---------- Connexion / inscription ---------- */
+function loginForm(mode = 'login', role = 'candidate', gate = false) {
+  const reg = mode === 'register';
+  app.innerHTML = `<div class="panel" style="max-width:430px;margin:0 auto"><h1>${reg ? 'Créer un compte' : 'Connexion'}</h1>
+  <p class="sub">${reg ? 'Gratuit et rapide.' : 'Connectez-vous pour accéder à votre espace.'}</p>
+  <form id="lf">${reg ? `<label for="r">Type de compte</label><select id="r"><option value="candidate">Candidat (je cherche un emploi)</option><option value="recruiter">Recruteur (je publie des offres)</option></select>
+    <div id="b-c"><div class="row"><div><label for="fn">Prénom</label><input id="fn"></div><div><label for="ln">Nom</label><input id="ln"></div></div></div>
+    <div id="b-r"><label for="co">Nom de l'entreprise</label><input id="co"><label for="og">Type d'organisation</label><select id="og"><option value="entreprise">Entreprise</option><option value="agence">Agence de recrutement</option></select><label for="ct">Nom du contact</label><input id="ct"></div>
+    <label for="ph">Numéro WhatsApp (ex. 22670000000)</label><input id="ph" type="tel" inputmode="tel" required>` : ''}
+  <label for="e">Adresse email</label><input id="e" type="email" required>
+  <label for="p">Mot de passe${reg ? ' (8 caractères minimum)' : ''}</label><input id="p" type="password" ${reg ? 'minlength="8"' : ''} required>
+  <div id="lm">${msg(flash, false)}</div><button class="btn full">${reg ? 'Créer mon compte' : 'Se connecter'}</button>
+  ${reg ? '' : '<p style="margin-top:14px;text-align:center"><a href="#" id="fp" style="color:var(--blue);text-decoration:underline">Mot de passe oublié ?</a></p>'}
+  <p style="margin-top:10px;text-align:center"><a href="#" id="sw" style="color:var(--blue);text-decoration:underline">${reg ? 'J\'ai déjà un compte' : 'Créer un compte'}</a></p></form></div>`;
+  flash = '';
+  if (reg) {
+    const sync = () => {
+      const c = $('#r').value === 'candidate';
+      $('#b-c').style.display = c ? '' : 'none'; $('#b-r').style.display = c ? 'none' : '';
+      $('#fn').required = c; $('#ln').required = c; $('#co').required = !c; $('#ct').required = !c;
+    };
+    $('#r').value = role; $('#r').addEventListener('change', sync); sync();
+  }
+  $('#sw').addEventListener('click', (e) => { e.preventDefault(); loginForm(reg ? 'login' : 'register', role, gate); });
+  $('#fp')?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = $('#e').value.trim();
+    if (!email) { $('#lm').innerHTML = msg('Entrez votre email ci-dessus, puis appuyez de nouveau sur « Mot de passe oublié ».', false); return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    $('#lm').innerHTML = error ? msg("L'envoi a échoué. Réessayez dans quelques minutes.", false) : msg('Si ce compte existe, un email de réinitialisation vient d\'être envoyé. Vérifiez aussi vos spams.');
+  });
+  $('#lf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (reg) {
+      const r = $('#r').value, cand = r === 'candidate';
+      const name = cand ? `${$('#fn').value.trim()} ${$('#ln').value.trim()}`.trim() : $('#ct').value.trim();
+      const { data, error } = await sb.auth.signUp({ email: $('#e').value, password: $('#p').value,
+        options: { emailRedirectTo: location.origin + location.pathname,
+          data: { role: r, name, company: cand ? '' : $('#co').value.trim(), org_type: cand ? '' : $('#og').value, whatsapp: $('#ph').value.replace(/\D/g, ''), phone: $('#ph').value } } });
+      if (error) { $('#lm').innerHTML = msg(/already|registered/i.test(error.message) ? 'Cet email a déjà un compte.' : 'Création impossible. Vérifiez les champs ou réessayez.', false); return; }
+      if (data.user && data.user.identities && data.user.identities.length === 0) { $('#lm').innerHTML = msg('Cet email a déjà un compte.', false); return; }
+      if (data.session) { await refreshMe(); afterAuth(); }
+      else $('#lm').innerHTML = msg('Compte créé. Ouvrez l\'email de confirmation envoyé à votre adresse, puis revenez vous connecter.');
+      return;
+    }
+    const { error } = await sb.auth.signInWithPassword({ email: $('#e').value, password: $('#p').value });
+    if (error) { $('#lm').innerHTML = msg(/banned|suspend/i.test(error.message) ? 'Ce compte est suspendu. Contactez l\'administration.' : 'Email ou mot de passe incorrect.', false); return; }
+    await refreshMe(); afterAuth();
+  });
+}
+function afterAuth() {
+  const h = returnHash || '#/compte'; returnHash = '';
+  if (location.hash === h) route(); else location.hash = h;
+}
+function newPassword() {
+  app.innerHTML = `<div class="panel" style="max-width:380px;margin:0 auto"><h1>Nouveau mot de passe</h1><form id="nf">
+    <label for="np">Nouveau mot de passe (8 caractères minimum)</label><input id="np" type="password" minlength="8" required><div id="nm"></div>
+    <button class="btn full">Enregistrer</button></form></div>`;
+  $('#nf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const { error } = await sb.auth.updateUser({ password: $('#np').value });
+    if (error) { $('#nm').innerHTML = msg('Le changement a échoué. Le lien a peut-être expiré : refaites une demande.', false); return; }
+    flash = 'Mot de passe modifié.'; await refreshMe(); if (location.hash === '#/compte') route(); else location.hash = '#/compte';
+  });
+}
+async function logout() { await sb.auth.signOut(); me = { user: null, role: null }; saved = []; location.hash = '#/'; route(); }
+
+/* ---------- Mon compte ---------- */
+async function compte() {
+  if (!me.user) { loginForm('login'); return; }
+  if (me.role === 'candidate') return candDash();
+  return recDash();
+}
+async function toggleOpen(id, open) { await sb.from('jobs').update({ open }).eq('id', id); jobs = null; compte(); }
+async function removeJob(id) {
+  if (!confirm('Supprimer cette offre et ses candidatures ?')) return;
+  await sb.from('jobs').delete().eq('id', id); jobs = null; if (curKey === 'admin') route(); else compte();
+}
+
+/* ---------- Publier / modifier une offre ---------- */
+async function publier(editId) {
+  if (!me.user) { goLogin(); return; }
+  if (me.role === 'candidate') { denyPage('Ce formulaire est réservé aux recruteurs. Votre compte est un compte candidat.'); return; }
+  const e = editId ? (await sb.from('jobs').select('*').eq('id', editId).maybeSingle()).data : null;
+  app.innerHTML = `<h1>${e ? 'Modifier l\'offre' : 'Publier une offre'}</h1>
+  ${me.role !== 'admin' ? '<p class="sub">Votre offre sera vérifiée avant d\'être visible par les candidats.</p>' : ''}
+  <div class="panel"><form id="jf">
+    <label>Titre du poste</label><input id="j_t" required value="${esc(e?.title)}" placeholder="Ex. Comptable, Vendeuse, Stagiaire en informatique">
+    <label>Entreprise</label><input id="j_c" required value="${esc(e?.company || me.company)}">
+    <div class="row"><div><label>Type</label><select id="j_y">${Object.entries(TYPES).map(([k, l]) => `<option value="${k}" ${k === e?.type ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div><label>Secteur</label><select id="j_s"><option value="">—</option>${opts(SECTORS, e?.sector)}</select></div></div>
+    <div class="row"><div><label>Région</label><select id="j_r" required>${opts(REGIONS, e?.region)}</select></div><div><label>Ville</label><input id="j_v" value="${esc(e?.city)}"></div></div>
+    <label>Description du poste</label><textarea id="j_d" rows="6" required>${esc(e?.description)}</textarea>
+    <label>Profil recherché</label><textarea id="j_q" rows="4">${esc(e?.requirements)}</textarea>
+    <div class="row"><div><label>Salaire mensuel net (FCFA) *</label><input id="j_m" type="number" min="1" step="1" required value="${esc(e?.salary_monthly || String(e?.salary || '').replace(/[^0-9]/g, ''))}" placeholder="Ex. 150000"></div>
+    <div><label>Date limite</label><input id="j_l" type="date" value="${esc(e?.deadline)}"></div></div>
+    <p class="meta">Le salaire mensuel permet de calculer automatiquement les frais de candidature.</p>
+    <label>WhatsApp de contact</label><input id="j_w" type="tel" value="${esc(e?.contact_whatsapp || me.whatsapp)}">
+    <div id="jm"></div><button class="btn full">Enregistrer l'offre</button></form></div>`;
+  $('#jf').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const row = { title: $('#j_t').value, company: $('#j_c').value, type: $('#j_y').value, sector: $('#j_s').value || null, region: $('#j_r').value,
+      city: $('#j_v').value || null, description: $('#j_d').value, requirements: $('#j_q').value || null, salary_monthly: Number($('#j_m').value), salary: moneyFCFA(Number($('#j_m').value)) + ' / mois',
+      deadline: $('#j_l').value || null, contact_whatsapp: $('#j_w').value.replace(/\D/g, '') || null };
+    const res = e ? await sb.from('jobs').update(row).eq('id', e.id)
+      : await sb.from('jobs').insert({ ...row, approval: me.role === 'admin' ? 'approved' : 'pending' });
+    if (res.error) { $('#jm').innerHTML = msg("L'enregistrement a échoué. Vérifiez les champs.", false); return; }
+    jobs = null; flash = e ? 'Offre modifiée.' : (me.role === 'admin' ? 'Offre publiée.' : 'Offre envoyée. Elle sera visible après validation.');
+    location.hash = (me.role === 'admin' && e && e.recruiter_id !== me.user.id) ? '#/admin/offres' : '#/compte';
+  });
+}
+
+/* ---------- Candidatures reçues ---------- */
+
+/* ---------- Administration ---------- */
+
+/* ---------- À propos ---------- */
+function apropos() {
+  const n = CFG.WHATSAPP, tel = '+' + n.slice(0, 3) + ' ' + n.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ');
+  app.innerHTML = `<h1>À propos et contact</h1><p class="sub">${esc(CFG.NAME)} rassemble les offres d'emploi, de stage, de mission, d'apprentissage et de petits boulots du Burkina Faso. Les candidats consultent gratuitement et paient les frais de candidature avant l’envoi du CV.</p>
+  <div class="panel"><h2 style="margin-top:0">Nous contacter</h2><p class="meta" style="margin-bottom:10px">${tel}</p>
+    <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="${wa('Bonjour, j\'ai une question sur ' + CFG.NAME + '.')}">WhatsApp</a><a class="btn" href="tel:+${n}">Appeler</a>${CFG.EMAIL ? `<a class="btn line" href="mailto:${esc(CFG.EMAIL)}">Email</a>` : ''}</div>${CFG.HORAIRES ? `<p style="margin-top:12px"><b>Horaires :</b> ${esc(CFG.HORAIRES)}</p>` : ''}${CFG.ADRESSE ? `<p><b>Adresse :</b> ${esc(CFG.ADRESSE)}</p>` : ''}</div>
+  <h2>Comment ça marche</h2><div class="facts"><div><b>1. Chercher</b>Par métier, région ou type d'offre.</div><div><b>2. Postuler</b>Créez un compte candidat et payez les frais avant d’envoyer votre candidature.</div>
+    <div><b>3. Être contacté</b>Le recruteur vous répond par WhatsApp ou téléphone.</div><div><b>4. Recruter</b>Les offres sont vérifiées avant publication.</div></div>
+  <a class="btn" href="#/inscription/recruteur">Publier une offre</a>`;
+}
+
+/* ---------- Routage ---------- */
+let saved = [], verifiedSet = new Set(), curJob = null, posterCanvasEl = null;
+const isFeatured = (j) => j.featured && (!j.featured_until || new Date(j.featured_until) > new Date());
+const money = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+const httpUrl = (u) => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+
+async function refreshMe() {
+  const { data } = await sb.auth.getSession();
+  const u = data.session?.user ?? null;
+  if (!u) { me = { user: null, role: null }; saved = []; return; }
+  const p = (await sb.from('profiles').select('*').eq('id', u.id).maybeSingle()).data || {};
+  if (p.suspended) { await sb.auth.signOut(); me = { user: null, role: null }; saved = []; flash = 'Ce compte est suspendu. Contactez l\'administration.'; return; }
+  me = { user: u, role: p.role || null, name: p.name || '', company: p.company || '', whatsapp: p.whatsapp || '', region: p.region || '', headline: p.headline || '',
+    cv_link: p.cv_link || '', about: p.about || '', website: p.website || '', verified: !!p.verified, cv: p.cv_data || null };
+  saved = me.role === 'candidate' ? ((await sb.from('saved_jobs').select('job_id').eq('user_id', u.id)).data || []).map((r) => r.job_id) : [];
+}
+async function loadVerified() {
+  const v = (await sb.from('profiles').select('id').eq('verified', true)).data || [];
+  verifiedSet = new Set(v.map((x) => x.id));
+}
+async function loadJobs() {
+  if (jobs) return true;
+  const { data, error } = await sb.from('jobs').select('*').eq('approval', 'approved').eq('open', true).order('created_at', { ascending:false }).limit(500);
+  if (error) return false;
+  await loadVerified();
+  jobs = (data || []).filter(alive).sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a)));
+  return true;
+}
+function jobCard(j) {
+  const feat = isFeatured(j), ver = verifiedSet.has(j.recruiter_id), sv = saved.includes(j.id), id = esc(j.id);
+  return `<div class="cw"><a class="job ${feat ? 'feat' : ''}" href="#/offre/${id}"><div class="job-h"><div class="lg">${esc((j.company || '?')[0].toUpperCase())}</div>
+    <div class="job-t"><b>${esc(j.title)}</b><span>${esc(j.company)}${ver ? ' ✔' : ''}</span></div></div>
+    <div class="job-m">${feat ? '<span class="tag star">★ À la une</span>' : ''}${isNew(j) ? '<span class="tag new">Nouveau</span>' : ''}<span class="tag">${esc(TYPES[j.type] || '')}</span>
+    <span>📍 ${esc([j.city, j.region].filter(Boolean).join(', '))}</span>${j.salary ? `<span>💰 ${esc(j.salary)}</span>` : ''}</div>
+    <div class="job-f">Publiée le ${fmtDate(j.created_at)}${j.deadline ? ' · Date limite : ' + fmtDate(j.deadline) : ''}</div></a>
+    <button class="fav ${sv ? 'on' : ''}" data-save="${id}" aria-label="Sauvegarder l'offre" onclick="toggleSave('${id}',event)">${sv ? '♥' : '♡'}</button></div>`;
+}
+async function toggleSave(id, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!me.user) { if (confirm('Pour sauvegarder une offre, un compte candidat gratuit est nécessaire.\n\nVoulez-vous en créer un ?')) goRegister(); return; }
+  if (me.role !== 'candidate') { alert('La sauvegarde d\'offres est réservée aux comptes candidats.'); return; }
+  const on = saved.includes(id);
+  const { error } = on ? await sb.from('saved_jobs').delete().eq('job_id', id).eq('user_id', me.user.id)
+    : await sb.from('saved_jobs').insert({ job_id: id, user_id: me.user.id });
+  if (error) { alert("L'opération a échoué. Réessayez."); return; }
+  saved = on ? saved.filter((x) => x !== id) : [...saved, id];
+  document.querySelectorAll(`[data-save="${id}"]`).forEach((b) => {
+    const now = saved.includes(id);
+    b.classList.toggle('on', now);
+    b.textContent = b.classList.contains('savebtn') ? (now ? '♥ Sauvegardée' : '♡ Sauvegarder') : (now ? '♥' : '♡');
+  });
+  if (curKey === 'compte') candDash();
+}
+
+async function offre(id) {
+  app.innerHTML = '<p class="meta">Chargement…</p>';
+  const j = (await sb.from('jobs').select('*').eq('id', id).maybeSingle()).data;
+  if (!j) { app.innerHTML = '<p>Cette offre n\'existe plus.</p><br><a class="btn line" href="#/offres">Voir les offres</a>'; return; }
+  curJob = j;
+  await loadVerified();
+  try {
+    if (me.user?.id !== j.recruiter_id && !sessionStorage.getItem('v' + id)) { sessionStorage.setItem('v' + id, '1'); sb.rpc('bump_view', { p_job: id }).then(() => {}, () => {}); }
+  } catch (e) {}
+  const rec = (await sb.from('profiles').select('whatsapp').eq('id', j.recruiter_id).maybeSingle()).data;
+  const num = j.contact_whatsapp || rec?.whatsapp || CFG.WHATSAPP;
+  let done = null;
+  if (me.role === 'candidate') done = (await sb.from('applications').select('created_at,status').eq('job_id', id).eq('candidate_id', me.user.id).maybeSingle()).data;
+  const closed = !j.open || !alive(j), sv = saved.includes(id), ver = verifiedSet.has(j.recruiter_id);
+  const salary = jobSalary(j), fee = salary > 0 ? applicationFee(salary) : null;
+  const block = (t, v) => v ? `<h2>${t}</h2><p class="txt">${esc(v)}</p>` : '';
+  const applyBlock = closed ? '<p class="meta">Cette offre n\'accepte plus de candidatures.</p>'
+    : !me.user ? `<div class="msg" style="background:#eef2ff">Pour postuler, créez un compte candidat gratuit ou connectez-vous.</div>
+        <button class="btn full" onclick="goRegister()">Créer un compte candidat</button><button class="btn line full" style="margin-top:8px" onclick="goLogin()">Se connecter</button>`
+    : me.role !== 'candidate' ? '<p class="meta">Seuls les comptes candidats peuvent postuler.</p>'
+    : done ? `<div class="msg ok">✔ Candidature envoyée le ${fmtDate(done.created_at)} · ${esc(APP_STATUS[done.status] || '')}</div>`
+    : !fee ? '<div class="msg err">Le salaire mensuel de cette annonce n’est pas renseigné. Contactez l’annonceur.</div>'
+    : `<form id="af"><div class="msg" style="background:#eff6ff;color:#1e3a8a"><b>Frais de candidature : ${moneyFCFA(fee)}</b><br>Mode TEST : aucun argent réel ne sera débité.</div>
+        <label for="paymethod">Moyen de paiement à tester</label><select id="paymethod" required><option value="orange_money">Orange Money</option><option value="moov_money">Moov Money</option></select>
+        <label for="an">Nom et prénom</label><input id="an" value="${esc(me.name)}" required>
+        <label for="ap">Téléphone / WhatsApp</label><input id="ap" type="tel" inputmode="tel" value="${esc(me.whatsapp)}" required>
+        <label for="ac">Lien de votre CV (facultatif)</label><input id="ac" type="url" placeholder="https://…" value="${esc(me.cv_link)}">
+        ${me.cv ? '<label class="chk"><input type="checkbox" id="acv" checked> Joindre mon CV en ligne</label>' : '<p class="meta" style="margin-top:10px">Astuce : créez votre <a href="#/cv" style="text-decoration:underline">CV en ligne</a> pour le joindre en un geste.</p>'}
+        <label for="am">Message au recruteur</label><textarea id="am" rows="4" placeholder="Présentez-vous en quelques lignes"></textarea>
+        <div id="amsg"></div><button class="btn full" type="submit">Simuler le paiement et envoyer mon CV</button></form>`;
+  app.innerHTML = `<a href="javascript:history.back()" class="meta">‹ Retour</a>
+  <div class="job-h" style="margin-top:12px"><div class="lg" style="width:54px;height:54px;font-size:1.3rem">${esc((j.company || '?')[0].toUpperCase())}</div>
+    <div class="job-t"><h1 style="margin:0">${esc(j.title)}</h1><a href="#/entreprise/${esc(j.recruiter_id)}" style="text-decoration:underline;color:var(--muted)">${esc(j.company)}</a></div></div>
+  <div class="job-m" style="margin-top:12px">${isFeatured(j) ? '<span class="tag star">★ À la une</span>' : ''}<span class="tag">${esc(TYPES[j.type] || '')}</span>${isNew(j) ? '<span class="tag new">Nouveau</span>' : ''}${ver ? '<span class="tag ok">✔ Entreprise vérifiée</span>' : ''}</div>
+  <div class="facts"><div><b>Lieu</b>${esc([j.city, j.region].filter(Boolean).join(', '))}</div>
+    ${j.sector ? `<div><b>Secteur</b>${esc(j.sector)}</div>` : ''}${j.salary ? `<div><b>Rémunération</b>${esc(j.salary)}</div>` : ''}
+    ${j.deadline ? `<div><b>Date limite</b>${fmtDate(j.deadline)}</div>` : ''}<div><b>Publiée le</b>${fmtDate(j.created_at)}</div></div>
+  <div class="row" style="margin:6px 0 4px"><button class="btn line sm savebtn ${sv ? 'on' : ''}" data-save="${esc(id)}" onclick="toggleSave('${esc(id)}',event)">${sv ? '♥ Sauvegardée' : '♡ Sauvegarder'}</button>
+    <button class="btn line sm" onclick="showPoster()">🖼 Créer l'affiche</button><button class="btn line sm" onclick="reportJob('${esc(id)}')">⚑ Signaler</button></div>
+  <div id="poster"></div>
+  ${block('Description', j.description)}${block('Profil recherché', j.requirements)}
+  <h2 id="apply">Postuler</h2><div class="panel">${applyBlock}</div><div style="height:80px"></div>
+  <div class="cta-bar"><button class="btn" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Postuler</button>
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa('Bonjour, je suis intéressé(e) par l\'offre « ' + j.title + ' » vue sur ' + CFG.NAME + '.', num)}">WhatsApp</a>
+    <button class="btn line" onclick="shareJob('${esc(j.title.replace(/['"\\]/g, ''))}')">Partager</button></div>`;
+  $('#af')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = $('#af button[type="submit"]');
+    if (button) { button.disabled = true; button.textContent = 'Traitement du paiement TEST…'; }
+    const params = { p_job_id: id, p_cand_name: $('#an').value.trim(), p_cand_phone: $('#ap').value.trim(),
+      p_cand_email: me.user.email || null, p_cv_link: $('#ac').value || null, p_message: $('#am').value || null,
+      p_cv_data: ($('#acv')?.checked && me.cv) ? me.cv : null, p_method: $('#paymethod').value };
+    const { data, error } = await sb.rpc('jobfaso_test_pay_and_apply', params);
+    if (error || !data?.ok) {
+      if (button) { button.disabled = false; button.textContent = 'Simuler le paiement et envoyer mon CV'; }
+      $('#amsg').innerHTML = msg(data?.message || "Échec. Vérifiez que le SQL de configuration a été exécuté et que l'annonce est toujours disponible.", false);
+      return;
+    }
+    alert('Paiement TEST confirmé. Votre candidature a été envoyée. Cette annonce est maintenant indisponible.');
+    jobs = null; offre(id);
+  });
+}
+async function reportJob(id) {
+  const r = prompt('Pourquoi signalez-vous cette offre ? (arnaque, demande d\'argent, information fausse…)');
+  if (!r || !r.trim()) return;
+  const { error } = await sb.rpc('report_job', { p_job: id, p_reason: r.trim() });
+  alert(error ? "L'envoi a échoué. Réessayez." : 'Merci, votre signalement a été transmis à l\'équipe.');
+}
+function wrapLines(g, text, maxW) {
+  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function posterCanvas(j) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 1350); grad.addColorStop(0, '#0f2a52'); grad.addColorStop(1, '#17386b');
+  g.fillStyle = grad; g.fillRect(0, 0, 1080, 1350);
+  g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 90; g.beginPath(); g.arc(960, 120, 260, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#2563eb'; g.fillRect(70, 70, 70, 70); g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.textBaseline = 'alphabetic'; g.fillText('J', 93, 120);
+  g.font = 'bold 46px sans-serif'; g.fillText('JOB', 160, 122); g.fillStyle = '#60a5fa'; g.fillText('FASO', 262, 122);
+  g.fillStyle = '#fbbf24'; g.font = 'bold 40px sans-serif'; g.fillText('NOUS RECRUTONS', 70, 300);
+  g.fillStyle = '#fff'; g.font = 'bold 84px sans-serif';
+  let y = 410; wrapLines(g, j.title, 940).slice(0, 4).forEach((l) => { g.fillText(l, 70, y); y += 98; });
+  g.fillStyle = '#93c5fd'; g.font = '48px sans-serif'; g.fillText(j.company, 70, y + 20); y += 110;
+  g.fillStyle = '#fff'; g.font = '44px sans-serif';
+  [TYPES[j.type], [j.city, j.region].filter(Boolean).join(', '), j.salary, j.deadline ? 'Date limite : ' + fmtDate(j.deadline) : ''].filter(Boolean).forEach((t) => {
+    wrapLines(g, '• ' + t, 940).slice(0, 2).forEach((l) => { g.fillText(l, 70, y); y += 62; }); });
+  g.fillStyle = '#2563eb'; g.fillRect(0, 1150, 1080, 200);
+  g.fillStyle = '#fff'; g.font = 'bold 42px sans-serif'; g.fillText('Postulez gratuitement sur', 70, 1230);
+  g.font = '40px sans-serif'; g.fillText(location.host + location.pathname.replace(/\/$/, ''), 70, 1290);
+  return c;
+}
+function showPoster() {
+  if (!curJob) return;
+  const c = posterCanvas(curJob); posterCanvasEl = c;
+  $('#poster').innerHTML = `<div class="panel" style="margin:10px 0"><img alt="Affiche de l'offre" style="width:100%;border-radius:10px" src="${c.toDataURL('image/png')}">
+    <div class="row" style="margin-top:10px"><button class="btn sm" onclick="downloadPoster()">Télécharger</button><button class="btn wa sm" onclick="sharePoster()">Partager</button></div></div>`;
+}
+function downloadPoster() {
+  const a = document.createElement('a'); a.download = 'offre-jobfaso.png'; a.href = posterCanvasEl.toDataURL('image/png'); a.click();
+}
+async function sharePoster() {
+  const url = location.href;
+  posterCanvasEl.toBlob(async (blob) => {
+    const file = new File([blob], 'offre-jobfaso.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: curJob.title + ' ' + url }); } catch (e) {} }
+    else downloadPoster();
+  });
+}
+
+function profileForm() {
+  const rec = me.role !== 'candidate';
+  return `<h2>Mes coordonnées</h2><form id="pf" class="panel">
+    ${rec ? `<label for="pc">Entreprise</label><input id="pc" value="${esc(me.company)}" required>` : ''}
+    <label for="pn">${rec ? 'Nom du contact' : 'Nom et prénom'}</label><input id="pn" value="${esc(me.name)}" required>
+    <label for="pw">Numéro WhatsApp</label><input id="pw" type="tel" inputmode="tel" value="${esc(me.whatsapp)}" required>
+    ${rec ? `<label for="pa">Présentation de l'entreprise</label><textarea id="pa" rows="4">${esc(me.about)}</textarea>
+      <label for="pu">Site web ou page Facebook</label><input id="pu" value="${esc(me.website)}" placeholder="https://…">`
+    : `<label for="pr">Région</label><select id="pr"><option value="">—</option>${opts(REGIONS, me.region)}</select>
+      <label for="ph">Métier recherché</label><input id="ph" value="${esc(me.headline)}" placeholder="Ex. Comptable, électricien…">
+      <label for="pv">Lien de votre CV (facultatif)</label><input id="pv" type="url" value="${esc(me.cv_link)}" placeholder="https://…">`}
+    <div id="pm"></div><button class="btn sm" style="margin-top:12px">Enregistrer</button></form>`;
+}
+function wireProfile() {
+  $('#pf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rec = me.role !== 'candidate';
+    const row = { name: $('#pn').value, whatsapp: $('#pw').value.replace(/\D/g, '') };
+    if (rec) { row.company = $('#pc').value; row.about = $('#pa').value || null; row.website = $('#pu').value || null; }
+    else { row.region = $('#pr').value; row.headline = $('#ph').value; row.cv_link = $('#pv').value || null; }
+    const { error } = await sb.from('profiles').update(row).eq('id', me.user.id);
+    $('#pm').innerHTML = error ? msg("L'enregistrement a échoué.", false) : msg('Informations enregistrées.');
+    if (!error) await refreshMe();
+  });
+}
+async function candDash() {
+  const [ap, sj, al] = await Promise.all([
+    sb.from('applications').select('*, jobs(title,company,region)').eq('candidate_id', me.user.id).order('created_at', { ascending:false }),
+    sb.from('saved_jobs').select('job_id').eq('user_id', me.user.id).order('created_at', { ascending:false }),
+    sb.from('job_alerts').select('*').eq('user_id', me.user.id).order('created_at', { ascending:false })]);
+  const rows = ap.data || [], alerts = al.data || [];
+  const sids = (sj.data || []).map((r) => r.job_id);
+  const sjobs = sids.length ? (await sb.from('jobs').select('*').in('id', sids)).data || [] : [];
+  await loadVerified();
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Mon espace candidat</h1><button class="btn line sm" onclick="logout()">Déconnexion</button></div>
+  <p class="meta" style="margin-bottom:10px">${esc(me.user.email)} · Candidat</p>
+  <div class="row"><a class="btn sm" href="#/offres">Chercher une offre</a><a class="btn line sm" href="#/cv">${me.cv ? 'Modifier mon CV en ligne' : 'Créer mon CV en ligne'}</a></div>
+  <div id="am">${msg(flash)}</div>${profileForm()}
+  <h2>Offres sauvegardées (${sjobs.length})</h2>${sjobs.length ? `<div class="grid">${sjobs.map(jobCard).join('')}</div>` : '<p class="meta">Appuyez sur le cœur d\'une offre pour la retrouver ici.</p>'}
+  <h2>Alertes emploi (${alerts.length})</h2>
+  <form id="alf" class="panel"><p class="meta" style="margin-bottom:6px">Recevez un email quand une nouvelle offre correspond à votre recherche.</p>
+    <label for="al_k">Mot-clé (métier)</label><input id="al_k" placeholder="Ex. comptable">
+    <div class="row"><div><label for="al_r">Région</label><select id="al_r"><option value="">Toutes</option>${opts(REGIONS)}</select></div>
+    <div><label for="al_t">Type</label><select id="al_t"><option value="">Tous</option>${Object.entries(TYPES).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div></div>
+    <div id="alm"></div><button class="btn sm" style="margin-top:12px">Créer l'alerte</button></form>
+  ${alerts.map((a) => `<div class="item"><div class="grow"><b>${esc(a.keyword || 'Tous les métiers')}</b><span class="meta">${esc(a.region || 'Toutes les régions')} · ${esc(TYPES[a.type] || 'Tous les types')}</span></div>
+    <button class="btn danger sm" onclick="delAlert('${a.id}')">Supprimer</button></div>`).join('')}
+  <h2>Mes candidatures (${rows.length})</h2>${rows.length ? '' : '<p class="meta">Vous n\'avez pas encore postulé.</p>'}
+  ${rows.map((r) => `<div class="item"><div class="grow"><b>${r.jobs ? `<a href="#/offre/${r.job_id}" style="text-decoration:underline">${esc(r.jobs.title)}</a>` : 'Offre retirée'}</b>
+    <span class="meta">${r.jobs ? esc(r.jobs.company) + ' · ' : ''}envoyée le ${fmtDate(r.created_at)}</span></div>
+    <span class="st ${r.status === 'shortlisted' ? 'ok' : r.status === 'rejected' ? 'late' : 'wait'}">${esc(APP_STATUS[r.status] || '')}</span></div>`).join('')}`;
+  flash = ''; wireProfile();
+  $('#alf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const { error } = await sb.from('job_alerts').insert({ user_id: me.user.id, email: me.user.email, keyword: $('#al_k').value.trim() || null, region: $('#al_r').value || null, type: $('#al_t').value || null });
+    if (error) { $('#alm').innerHTML = msg("La création a échoué. Avez-vous exécuté la mise à jour SQL ?", false); return; }
+    flash = 'Alerte créée.'; candDash();
+  });
+}
+async function delAlert(id) { await sb.from('job_alerts').delete().eq('id', id); candDash(); }
+
+async function recDash() {
+  const list = (await sb.from('jobs').select('*').eq('recruiter_id', me.user.id).order('created_at', { ascending:false })).data || [];
+  const ids = list.map((j) => j.id);
+  const [ap, vw, bq] = ids.length ? await Promise.all([
+    sb.from('applications').select('job_id').in('job_id', ids), sb.from('job_views').select('job_id,count').in('job_id', ids),
+    sb.from('boost_requests').select('job_id,status,days,created_at').in('job_id', ids)]) : [{}, {}, {}];
+  const cnt = {}, views = {}, pend = {};
+  (ap.data || []).forEach((a) => { cnt[a.job_id] = (cnt[a.job_id] || 0) + 1; });
+  (vw.data || []).forEach((v) => { views[v.job_id] = v.count; });
+  (bq.data || []).forEach((b) => { if (b.status === 'pending') pend[b.job_id] = true; });
+  const tv = Object.values(views).reduce((a, b) => a + b, 0), ta = Object.values(cnt).reduce((a, b) => a + b, 0);
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Mon espace recruteur</h1><button class="btn line sm" onclick="logout()">Déconnexion</button></div>
+  <p class="meta" style="margin-bottom:10px">${esc(me.user.email)} · ${esc(ROLE[me.role] || '')} ${me.verified ? '· <span class="tag ok">✔ Entreprise vérifiée</span>' : ''}</p>
+  <div class="row"><a class="btn sm" href="#/publier">+ Publier une offre</a>${me.role === 'admin' ? '<a class="btn line sm" href="#/admin/stats">🛡 Ouvrir l\'administration</a>' : ''}</div>
+  <div id="am">${msg(flash)}</div>
+  <div class="stats"><div class="stat"><b>${list.length}</b><span>offres</span></div><div class="stat"><b>${tv}</b><span>vues</span></div><div class="stat"><b>${ta}</b><span>candidatures</span></div></div>
+  ${!me.verified && me.role === 'recruiter' ? `<div class="msg" style="background:#eef2ff">Faites vérifier votre entreprise pour obtenir le badge ✔ : <a style="text-decoration:underline" target="_blank" rel="noopener" href="${wa('Bonjour, je souhaite faire vérifier mon entreprise « ' + me.company + ' » sur ' + CFG.NAME + '.')}">écrire sur WhatsApp</a>.</div>` : ''}
+  <h2>Mes offres (${list.length})</h2>${list.length ? '' : '<p class="meta">Aucune offre. Appuyez sur « Publier une offre ».</p>'}
+  ${list.map((j) => `<div class="item"><div class="grow"><b>${esc(j.title)}</b><span class="meta">${esc(TYPES[j.type] || '')} · ${esc(j.region)} · ${j.open ? 'Ouverte' : 'Fermée'}</span>
+    <span class="meta">👁 ${views[j.id] || 0} vue(s) · ${cnt[j.id] || 0} candidature(s)</span>
+    <span class="meta">${APPROVAL[j.approval] || ''}${isFeatured(j) ? ' · ★ À la une' + (j.featured_until ? ' jusqu\'au ' + fmtDate(j.featured_until) : '') : ''}${pend[j.id] ? ' · mise en avant en attente' : ''}</span>
+    <div class="row" style="margin-top:6px"><a class="btn sm" href="#/candidatures/${j.id}">Candidatures</a><a class="btn line sm" href="#/modifier/${j.id}">Modifier</a>
+    ${j.approval === 'approved' ? `<a class="btn line sm" href="#/booster/${j.id}">★ Mettre en avant</a>` : ''}
+    <button class="btn line sm" onclick="toggleOpen('${j.id}',${!j.open})">${j.open ? 'Fermer' : 'Rouvrir'}</button>
+    <button class="btn danger sm" onclick="removeJob('${j.id}')">Supprimer</button></div></div></div>`).join('')}
+  ${profileForm()}`;
+  flash = ''; wireProfile();
+}
+
+/* ---------- CV en ligne ---------- */
+function cvViewHTML(cv) {
+  const sec = (t, v) => v && String(v).trim() ? `<h3>${t}</h3><p>${esc(v)}</p>` : '';
+  return `<div class="cv">${cv.headline ? `<b>${esc(cv.headline)}</b>` : ''}${sec('Profil', cv.summary)}${sec('Formation', cv.education)}${sec('Expériences', cv.experience)}${sec('Compétences', cv.skills)}${sec('Langues', cv.languages)}</div>`;
+}
+function cvPDF(cv, who) {
+  if (!window.jspdf) { alert('Le module PDF ne s\'est pas chargé. Vérifiez votre connexion et réessayez.'); return; }
+  const d = new window.jspdf.jsPDF(), L = 18, W = 174; let y = 22;
+  const add = (txt, size, bold, gap) => {
+    d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(size);
+    String(txt).split('\n').forEach((para) => d.splitTextToSize(para || ' ', W).forEach((line) => {
+      if (y > 280) { d.addPage(); y = 20; } d.text(line, L, y); y += size * 0.45 + 2; }));
+    y += gap || 0;
+  };
+  add(who.name || 'Candidat', 20, true, 1);
+  if (cv.headline) add(cv.headline, 13, false, 1);
+  add([who.phone, who.email, who.region].filter(Boolean).join('   ·   '), 10, false, 5);
+  [['PROFIL', cv.summary], ['FORMATION', cv.education], ['EXPÉRIENCES', cv.experience], ['COMPÉTENCES', cv.skills], ['LANGUES', cv.languages]].forEach(([t, v]) => {
+    if (v && String(v).trim()) { add(t, 12, true, 0); add(v, 10.5, false, 4); } });
+  d.save('cv-' + String(who.name || 'candidat').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pdf');
+}
+function cvPage() {
+  if (!me.user) { goLogin(); return; }
+  if (me.role !== 'candidate') { denyPage('Le CV en ligne est réservé aux candidats.'); return; }
+  const cv = me.cv || {};
+  app.innerHTML = `<a href="#/compte" class="meta">‹ Mon compte</a><h1 style="margin-top:8px">Mon CV en ligne</h1>
+  <p class="sub">Remplissez votre CV une fois : joignez-le à vos candidatures ou téléchargez-le en PDF.</p>
+  <form id="cvf" class="panel">
+    <label for="c_h">Métier / titre</label><input id="c_h" value="${esc(cv.headline || me.headline)}" placeholder="Ex. Comptable, électricien bâtiment">
+    <label for="c_s">Présentation</label><textarea id="c_s" rows="4" placeholder="Quelques lignes sur vous">${esc(cv.summary)}</textarea>
+    <label for="c_e">Formation (une par ligne)</label><textarea id="c_e" rows="4" placeholder="BAC D — Lycée Zinda Kaboré — 2020">${esc(cv.education)}</textarea>
+    <label for="c_x">Expériences (une par ligne)</label><textarea id="c_x" rows="5" placeholder="Vendeur — Boutique Faso — 2021-2023 — Gestion des ventes">${esc(cv.experience)}</textarea>
+    <label for="c_k">Compétences (séparées par des virgules)</label><input id="c_k" value="${esc(cv.skills)}">
+    <label for="c_l">Langues (séparées par des virgules)</label><input id="c_l" value="${esc(cv.languages)}" placeholder="Français, Mooré, Anglais">
+    <div id="cvm"></div><div class="row" style="margin-top:12px"><button class="btn sm">Enregistrer</button><button type="button" class="btn line sm" id="cvpdf">Télécharger en PDF</button></div></form>`;
+  const read = () => ({ headline: $('#c_h').value, summary: $('#c_s').value, education: $('#c_e').value, experience: $('#c_x').value, skills: $('#c_k').value, languages: $('#c_l').value });
+  $('#cvf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const c = read();
+    const { error } = await sb.from('profiles').update({ cv_data: c }).eq('id', me.user.id);
+    $('#cvm').innerHTML = error ? msg("L'enregistrement a échoué. Avez-vous exécuté la mise à jour SQL ?", false) : msg('CV enregistré. Vous pouvez le joindre à vos candidatures.');
+    if (!error) me.cv = c;
+  });
+  $('#cvpdf').addEventListener('click', () => cvPDF(read(), { name: me.name, phone: me.whatsapp, email: me.user.email, region: me.region }));
+}
+
+/* ---------- Page entreprise ---------- */
+async function entreprise(id) {
+  app.innerHTML = '<p class="meta">Chargement…</p>';
+  const p = (await sb.from('profiles').select('company,name,about,website,whatsapp,verified,role').eq('id', id).maybeSingle()).data;
+  if (!p || p.role === 'candidate') { app.innerHTML = '<p>Cette entreprise est introuvable.</p><br><a class="btn line" href="#/offres">Voir les offres</a>'; return; }
+  const list = ((await sb.from('jobs').select('*').eq('recruiter_id', id).eq('approval', 'approved').eq('open', true).order('created_at', { ascending:false })).data || []).filter(alive);
+  verifiedSet = p.verified ? new Set([id]) : new Set();
+  const name = p.company || p.name || 'Entreprise';
+  app.innerHTML = `<a href="javascript:history.back()" class="meta">‹ Retour</a>
+  <div class="job-h" style="margin-top:12px"><div class="lg" style="width:60px;height:60px;font-size:1.4rem">${esc(name[0].toUpperCase())}</div>
+    <div class="job-t"><h1 style="margin:0">${esc(name)}</h1>${p.verified ? '<span class="tag ok">✔ Entreprise vérifiée</span>' : ''}</div></div>
+  ${p.about ? `<p class="txt" style="margin-top:12px">${esc(p.about)}</p>` : ''}
+  <div class="row" style="margin-top:12px">${p.website ? `<a class="btn line sm" target="_blank" rel="noopener" href="${esc(httpUrl(p.website))}">Site web</a>` : ''}
+    ${p.whatsapp ? `<a class="btn wa sm" target="_blank" rel="noopener" href="${wa('Bonjour, je vous contacte via ' + CFG.NAME + '.', p.whatsapp)}">WhatsApp</a>` : ''}</div>
+  <h2>Offres en cours (${list.length})</h2>${list.length ? `<div class="grid">${list.map(jobCard).join('')}</div>` : '<p class="meta">Aucune offre en cours.</p>'}`;
+}
+
+/* ---------- Mise en avant payante (Orange Money / Moov Money, activation manuelle) ---------- */
+async function booster(jobId) {
+  if (!me.user) { goLogin(); return; }
+  if (me.role === 'candidate') { denyPage('Cet espace est réservé aux recruteurs.'); return; }
+  const j = (await sb.from('jobs').select('*').eq('id', jobId).maybeSingle()).data;
+  if (!j) { app.innerHTML = '<p>Offre introuvable.</p>'; return; }
+  const reqs = (await sb.from('boost_requests').select('*').eq('job_id', jobId).order('created_at', { ascending:false })).data || [];
+  const okJob = j.approval === 'approved';
+  app.innerHTML = `<a href="#/compte" class="meta">‹ Mon compte</a><h1 style="margin-top:8px">Mettre en avant</h1>
+  <p class="sub">${esc(j.title)} · ${isFeatured(j) ? '★ À la une' + (j.featured_until ? ' jusqu\'au ' + fmtDate(j.featured_until) : '') : 'non mise en avant'}</p>
+  <p style="margin-bottom:10px">Une offre mise en avant apparaît en haut de l'accueil et des résultats, avec le badge ★ À la une.</p>
+  ${okJob ? `<form id="bf" class="panel"><label for="b_d">Durée</label><select id="b_d">${Object.entries(CFG.PRICES).map(([d, p]) => `<option value="${d}">${d} jours — ${money(p)}</option>`).join('')}</select>
+    <div class="msg" style="background:#eef2ff;color:var(--ink)"><b>1.</b> Envoyez le montant par <b>${esc(CFG.PAY_OPERATOR)}</b> au numéro <b>${esc(CFG.PAY_NUMBER)}</b>.<br><b>2.</b> Saisissez ci-dessous la référence de la transaction.<br><b>3.</b> Votre offre est activée dès que le paiement est vérifié.</div>
+    <label for="b_r">Référence de la transaction</label><input id="b_r" required>
+    <div id="bm"></div><button class="btn full">J'ai payé, demander l'activation</button></form>`
+    : '<div class="msg" style="background:#fef3c7">Votre offre doit d\'abord être validée avant de pouvoir être mise en avant.</div>'}
+  <h2>Mes demandes</h2>${reqs.length ? '' : '<p class="meta">Aucune demande.</p>'}
+  ${reqs.map((r) => `<div class="item"><div class="grow"><b>${r.days} jours · ${money(r.amount)}</b><span class="meta">${fmtDate(r.created_at)} · réf. ${esc(r.reference)}</span></div>
+    <span class="st ${r.status === 'active' ? 'ok' : r.status === 'rejected' ? 'late' : 'wait'}">${r.status === 'active' ? 'Activée' : r.status === 'rejected' ? 'Refusée' : 'En attente'}</span></div>`).join('')}`;
+  $('#bf')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const days = Number($('#b_d').value);
+    const { error } = await sb.from('boost_requests').insert({ job_id: jobId, recruiter_id: me.user.id, days, amount: CFG.PRICES[days], method: CFG.PAY_OPERATOR, reference: $('#b_r').value.trim() });
+    if (error) { $('#bm').innerHTML = msg("L'envoi a échoué. Avez-vous exécuté la mise à jour SQL ?", false); return; }
+    booster(jobId);
+  });
+}
+
+let curApps = {};
+async function candidatures(jobId) {
+  if (!me.user) { goLogin(); return; }
+  if (me.role === 'candidate') { denyPage('Cet espace est réservé aux recruteurs.'); return; }
+  const j = (await sb.from('jobs').select('id,title').eq('id', jobId).maybeSingle()).data;
+  const rows = (await sb.from('applications').select('*').eq('job_id', jobId).order('created_at', { ascending:false })).data || [];
+  curApps = Object.fromEntries(rows.map((r) => [r.id, r]));
+  app.innerHTML = `<a href="#/compte" class="meta">‹ Mon compte</a><h1 style="margin-top:8px">Candidatures</h1>
+  <p class="sub">${esc(j?.title || '')} · ${rows.length} candidature(s)</p>${rows.length ? '' : '<p class="meta">Aucune candidature pour le moment.</p>'}
+  ${rows.map((r) => `<div class="panel" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>${esc(r.cand_name)}</b>
+    <span class="st ${r.status === 'shortlisted' ? 'ok' : r.status === 'rejected' ? 'late' : 'wait'}">${esc(APP_STATUS[r.status] || '')}</span></div>
+    <p class="meta">Reçue le ${fmtDate(r.created_at)}</p>
+    <p class="meta">📞 ${esc(r.cand_phone)}${r.cand_email ? ' · ✉ ' + esc(r.cand_email) : ''}</p>
+    ${r.cv_link ? `<p><a href="${esc(httpUrl(r.cv_link))}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:underline">Voir le CV (lien)</a></p>` : ''}
+    ${r.message ? `<p class="txt" style="margin-top:6px">${esc(r.message)}</p>` : ''}
+    <div id="cv-${r.id}"></div>
+    <div class="row" style="margin-top:10px"><select style="width:auto" onchange="setAppStatus('${r.id}',this.value,'${jobId}')">
+      ${Object.entries(APP_STATUS).map(([k, l]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    ${r.cv_data ? `<button class="btn line sm" onclick="showCv('${r.id}')">CV en ligne</button>` : ''}
+    <a class="btn wa sm" target="_blank" rel="noopener" href="${wa('Bonjour ' + r.cand_name + ', suite à votre candidature pour « ' + (j?.title || '') + ' » sur ' + CFG.NAME + '…', r.cand_phone)}">WhatsApp</a>
+    <a class="btn line sm" href="tel:+${waNum(r.cand_phone)}">Appeler</a></div></div>`).join('')}`;
+}
+function showCv(id) {
+  const r = curApps[id], box = $('#cv-' + id);
+  if (!r || !box) return;
+  box.innerHTML = `<div class="panel" style="margin-top:10px;background:#f8fafc">${cvViewHTML(r.cv_data)}<button class="btn sm" style="margin-top:10px" onclick="cvPdfFor('${id}')">Télécharger le CV en PDF</button></div>`;
+}
+function cvPdfFor(id) { const r = curApps[id]; cvPDF(r.cv_data, { name: r.cand_name, phone: r.cand_phone, email: r.cand_email }); }
+async function setAppStatus(id, status, jobId) { await sb.from('applications').update({ status }).eq('id', id); candidatures(jobId); }
+
+
+/* ---------- Routage ---------- */
+function route() {
+  const parts = (location.hash.replace(/^#/, '') || '/').split('/');
+  const key = parts[1] || '';
+  curKey = key;
+  window.scrollTo(0, 0); $('#menu').classList.remove('open'); paintMenu();
+  if (key === 'offres') offres();
+  else if (key === 'offre') offre(parts[2]);
+  else if (key === 'connexion') { if (me.user) location.hash = '#/compte'; else loginForm('login', 'candidate', true); }
+  else if (key === 'inscription') { if (me.user) location.hash = '#/compte'; else loginForm('register', parts[2] === 'recruteur' ? 'recruiter' : 'candidate', true); }
+  else if (key === 'compte') compte();
+  else if (key === 'cv') cvPage();
+  else if (key === 'entreprise') entreprise(parts[2]);
+  else if (key === 'booster') booster(parts[2]);
+  else if (key === 'publier') publier();
+  else if (key === 'modifier') publier(parts[2]);
+  else if (key === 'candidatures') candidatures(parts[2]);
+  else if (key === 'admin') { if (parts[2]) adminPage(parts[2]); else adminLogin(); }
+  else if (key === 'gestion') location.hash = '#/admin/offres';
+  else if (key === 'apropos') apropos();
+  else home();
+}
+
+const HERO_ART = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" preserveAspectRatio="xMidYMax slice">
+  <circle cx="548" cy="62" r="34" fill="#fbbf24" opacity=".28"/>
+  <g fill="#1f4b8f" opacity=".55">
+    <rect x="18" y="112" width="40" height="88"/><rect x="66" y="92" width="34" height="108"/><rect x="108" y="122" width="48" height="78"/>
+    <rect x="520" y="98" width="36" height="102"/><rect x="564" y="118" width="52" height="82"/>
+  </g>
+  <g fill="#3b6fbf" opacity=".6">
+    <rect x="26" y="124" width="8" height="8"/><rect x="42" y="124" width="8" height="8"/><rect x="26" y="142" width="8" height="8"/><rect x="42" y="142" width="8" height="8"/>
+    <rect x="74" y="104" width="8" height="8"/><rect x="88" y="104" width="8" height="8"/><rect x="74" y="122" width="8" height="8"/><rect x="88" y="122" width="8" height="8"/>
+    <rect x="528" y="110" width="8" height="8"/><rect x="542" y="110" width="8" height="8"/><rect x="528" y="128" width="8" height="8"/><rect x="542" y="128" width="8" height="8"/>
+  </g>
+  <g fill="#1a3a70">
+    <path d="M424 200C430 164 428 144 420 126H462C454 144 452 164 458 200Z"/>
+    <ellipse cx="410" cy="120" rx="34" ry="14"/><ellipse cx="472" cy="116" rx="36" ry="15"/><ellipse cx="440" cy="104" rx="42" ry="16"/>
+  </g>
+  <rect x="0" y="196" width="640" height="4" fill="#1e3a6e"/>
+  <!-- ouvrier du bâtiment -->
+  <g>
+    <rect x="142" y="152" width="10" height="46" fill="#3a63b0"/><rect x="156" y="152" width="10" height="46" fill="#3a63b0"/>
+    <rect x="136" y="102" width="36" height="56" rx="10" fill="#f59e0b"/><rect x="136" y="124" width="36" height="5" fill="#fff"/>
+    <circle cx="154" cy="87" r="13" fill="#7a4b2f"/>
+    <path d="M139 85a15 15 0 0 1 30 0z" fill="#fbbf24"/><rect x="136" y="84" width="36" height="4" rx="2" fill="#f59e0b"/>
+    <path d="M172 110L196 100" stroke="#7a4b2f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="194" y="88" width="4" height="26" fill="#cbd5e1"/><rect x="187" y="86" width="18" height="7" rx="2" fill="#94a3b8"/>
+  </g>
+  <!-- commerçante -->
+  <g>
+    <path d="M232 114h40l9 84h-58z" fill="#2563eb"/>
+    <g fill="#fff" opacity=".85"><circle cx="244" cy="136" r="3"/><circle cx="258" cy="130" r="3"/><circle cx="252" cy="152" r="3"/><circle cx="266" cy="148" r="3"/><circle cx="242" cy="170" r="3"/><circle cx="262" cy="172" r="3"/></g>
+    <circle cx="252" cy="94" r="13" fill="#6b4430"/><ellipse cx="252" cy="83" rx="17" ry="9" fill="#fbbf24"/>
+    <path d="M272 120L286 148" stroke="#6b4430" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="292" cy="152" rx="19" ry="9" fill="#c28a4a"/><circle cx="284" cy="146" r="5" fill="#16a34a"/><circle cx="294" cy="144" r="5" fill="#f97316"/><circle cx="303" cy="147" r="4" fill="#dc2626"/>
+  </g>
+  <!-- employé / étudiant -->
+  <g>
+    <rect x="340" y="152" width="10" height="46" fill="#3a63b0"/><rect x="354" y="152" width="10" height="46" fill="#3a63b0"/>
+    <rect x="334" y="104" width="36" height="52" rx="9" fill="#f8fafc"/><path d="M352 106l-5 16h10z" fill="#2563eb"/>
+    <circle cx="352" cy="90" r="13" fill="#7a4b2f"/><path d="M339 88a13 13 0 0 1 26 0z" fill="#111827"/>
+    <path d="M370 118L380 138" stroke="#7a4b2f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="372" y="130" width="28" height="19" rx="3" fill="#2563eb"/><rect x="376" y="134" width="20" height="2" fill="#fff"/><rect x="376" y="140" width="14" height="2" fill="#fff"/>
+  </g>
+</svg>`;
+const CAT = {
+  emploi: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  stage: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+  mission: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+  apprentissage: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  petit_boulot: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+};
+const CAT_TXT = { emploi: 'CDI, CDD, postes durables', stage: 'Acquérir une expérience', mission: 'Travaux ponctuels', apprentissage: 'Apprendre un métier', petit_boulot: 'Revenu rapide' };
+const catIcon = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT[k]}</svg>`;
+const SEG = [['', 'Tous'], ...Object.entries(TYPES)];
+const segHTML = (cur) => `<div class="seg" id="seg">${SEG.map(([k, l]) => `<button type="button" data-t="${k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+function wireSeg(onChange) {
+  $('#seg').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-t]'); if (!b) return;
+    filters.type = b.dataset.t;
+    $('#seg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    if (onChange) onChange();
+  });
+}
+function countUp(el, n) {
+  if (!el) return;
+  n = Number(n) || 0;
+  if (n < 2) { el.textContent = n; return; }
+  const t0 = performance.now();
+  const step = (t) => { const p = Math.min(1, (t - t0) / 700); el.textContent = Math.round(n * p); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+async function home() {
+  app.innerHTML = `<section class="hero" id="hero"><div class="hero-art">${HERO_ART}</div>
+    <span class="badge">📍 Partout au Burkina Faso</span>
+    <h1>Le travail à portée de main.</h1>
+    <p>Emplois, stages, missions, apprentissage et petits boulots. Les candidats consultent gratuitement et paient les frais de candidature avant l’envoi du CV.</p>
+    <div class="row" style="margin-top:18px">${me.user ? '<a class="btn" href="#/compte">Mon compte</a>'
+      : '<a class="btn" href="#/inscription">Je cherche un emploi</a><a class="btn ghost" href="#/inscription/recruteur">Je recrute</a>'}</div></section>
+  <form class="search" id="sf">${segHTML(filters.type)}
+    <input id="hq" placeholder="Métier, entreprise…" value="${esc(filters.q)}">
+    <select id="hr"><option value="">Toutes les régions</option>${opts(REGIONS, filters.region)}</select><button class="btn">Rechercher</button></form>
+  <div class="stats"><div class="stat"><b id="s1">…</b><span>offres en ligne</span></div><div class="stat"><b id="s2">…</b><span>recruteurs</span></div><div class="stat"><b id="s3">…</b><span>candidats</span></div></div>
+  <h2 style="margin-top:6px">Que cherchez-vous ?</h2>
+  <div class="cats">${Object.entries(TYPES_PL).map(([k, l]) => `<a class="cat" href="#/offres" onclick="filters={q:'',region:'',type:'${k}',sector:''}">
+    <span class="cat-i">${catIcon(k)}</span><b>${l}</b><span class="meta" id="cc-${k}">${CAT_TXT[k]}</span></a>`).join('')}</div>
+  <div id="feat"></div>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><h2>Dernières offres</h2><a href="#/offres" style="color:var(--blue);font-weight:600">Tout voir ›</a></div>
+  <div id="list"><p class="meta">Chargement…</p></div>
+  <h2>Rejoignez ${esc(CFG.NAME)}</h2>
+  <div class="access">
+    <div class="acc"><b>Candidat</b><p>Consultez les offres, payez les frais avant de postuler, sauvegardez des offres et créez votre CV en ligne.</p>
+      ${me.user ? '<a class="btn" href="#/compte">Mon compte</a>' : '<a class="btn" href="#/inscription">Créer un compte candidat</a><a class="btn line" href="#/connexion">Se connecter</a>'}</div>
+    <div class="acc dark"><b>Recruteur / Entreprise</b><p>Publiez vos offres et recevez les candidatures directement dans votre espace.</p>
+      ${me.user ? '<a class="btn" href="#/publier">Publier une offre</a>' : '<a class="btn" href="#/inscription/recruteur">Créer un compte recruteur</a><a class="btn ghost" href="#/connexion">Se connecter</a>'}</div></div>`;
+  wireSeg();
+  $('#sf').addEventListener('submit', (e) => { e.preventDefault(); filters = { q: $('#hq').value, region: $('#hr').value, type: filters.type, sector: '' }; location.hash = '#/offres'; });
+  const im = new Image(); im.onload = () => { const h = $('#hero'); if (h) { h.style.setProperty('--hero-img', `url('${CFG.HERO_IMAGE}')`); h.classList.add('has-photo'); } }; im.src = CFG.HERO_IMAGE;
+  sb.rpc('public_stats').then(({ data, error }) => {
+    if (!$('#s1')) return;
+    if (error || !data) { ['s1', 's2', 's3'].forEach((i) => { $('#' + i).textContent = '—'; }); return; }
+    countUp($('#s1'), data.jobs); countUp($('#s2'), data.recruiters); countUp($('#s3'), data.candidates);
+  });
+  const ok = await loadJobs();
+  if (!$('#list')) return;
+  if (!ok) { $('#list').innerHTML = msg('Impossible de charger les offres. Réessayez.', false); return; }
+  Object.keys(TYPES).forEach((k) => { const n = jobs.filter((j) => j.type === k).length; const el = $('#cc-' + k); if (el) el.textContent = n ? `${n} offre${n > 1 ? 's' : ''}` : CAT_TXT[k]; });
+  const f = jobs.filter(isFeatured).slice(0, 4);
+  $('#feat').innerHTML = f.length ? `<h2>★ À la une</h2><div class="grid">${f.map(jobCard).join('')}</div>` : '';
+  const rest = jobs.filter((j) => !f.includes(j)).slice(0, 6);
+  $('#list').innerHTML = rest.length ? `<div class="grid">${rest.map(jobCard).join('')}</div>` : (f.length ? '' : '<p class="meta">Aucune offre pour le moment. Revenez bientôt.</p>');
+}
+async function offres() {
+  app.innerHTML = `<h1>Offres d'emploi</h1>
+  <div class="panel">${segHTML(filters.type)}<input id="oq" placeholder="Métier, entreprise, ville…" value="${esc(filters.q)}" style="margin-top:10px">
+    <div class="row" style="margin-top:8px"><div><select id="or"><option value="">Toutes les régions</option>${opts(REGIONS, filters.region)}</select></div>
+    <div><select id="os"><option value="">Tous les secteurs</option>${opts(SECTORS, filters.sector)}</select></div></div></div>
+  <p class="meta" id="cnt" style="margin:12px 0 8px"></p><div id="list"><p class="meta">Chargement…</p></div>`;
+  const apply = () => { filters = { q: $('#oq').value, region: $('#or').value, type: filters.type, sector: $('#os').value }; shown = 12; paintOffers(); };
+  ['oq', 'or', 'os'].forEach((id) => $('#' + id).addEventListener('input', apply));
+  wireSeg(apply);
+  const ok = await loadJobs();
+  if (!$('#list')) return;
+  if (!ok) { $('#list').innerHTML = msg('Impossible de charger les offres. Réessayez.', false); return; }
+  shown = 12; paintOffers();
+}
+function paintMenu() {
+  const items = me.user
+    ? [['#/', 'Accueil'], ['#/offres', 'Toutes les offres'], ['#/publier', 'Publier une offre'], ['#/compte', 'Mon compte'], ['#/apropos', 'À propos et contact']]
+    : [['#/', 'Accueil'], ['#/offres', 'Toutes les offres'], ['#/inscription', 'Je cherche un emploi (candidat)'], ['#/inscription/recruteur', 'Je recrute (recruteur / entreprise)'],
+       ['#/connexion', 'Connexion'], ['#/apropos', 'À propos et contact']];
+  if (me.role === 'admin') items.splice(3, 0, ['#/admin/stats', '🛡 Administration']);
+  $('#menu').innerHTML = items.map(([h, l]) => `<a href="${h}">${l}</a>`).join('');
+  $('#hnav').innerHTML = [['#/offres', 'Offres'], [me.user ? '#/publier' : '#/inscription/recruteur', 'Publier une offre'], ['#/apropos', 'Contact']].map(([h, l]) => `<a href="${h}">${l}</a>`).join('');
+  const hl = $('#hlogin'); hl.href = me.user ? '#/compte' : '#/connexion'; hl.textContent = me.user ? 'Mon compte' : 'Connexion';
+}
+
+/* ================= ADMINISTRATION ================= */
+const ADM = [['stats', 'Tableau de bord'], ['offres', 'Offres'], ['candidats', 'Candidats'], ['entreprises', 'Entreprises'], ['candidatures', 'Candidatures'],
+  ['utilisateurs', 'Utilisateurs'], ['moderation', 'Modération'], ['parametres', 'Paramètres']];
+let admUsers = [], admQ = '', admRole = '', admAppFilter = '', admAppStatus = '', gTab = 'pending', siteSettings = {};
+const ORG = { entreprise: 'Entreprise', agence: 'Agence' };
+const admName = (u) => u ? ((u.role === 'recruiter' ? (u.company || u.name) : u.name) || u.email) : 'Inconnu';
+const admErr = (r) => { if (r && r.error) { alert('Action refusée : ' + (r.error.message || 'erreur')); return true; } return false; };
+
+async function loadSettings() {
+  const rows = (await sb.from('site_settings').select('*')).data || [];
+  const s = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  siteSettings = s;
+  if (s.whatsapp) CFG.WHATSAPP = s.whatsapp.replace(/\D/g, '');
+  CFG.EMAIL = s.email || ''; CFG.HORAIRES = s.horaires || ''; CFG.ADRESSE = s.adresse || '';
+  if (s.pay_operator) CFG.PAY_OPERATOR = s.pay_operator;
+  if (s.pay_number) CFG.PAY_NUMBER = s.pay_number.replace(/\D/g, '');
+  const p7 = Number(s.price_7), p30 = Number(s.price_30);
+  CFG.PRICES = { 7: p7 > 0 ? p7 : CFG.PRICES[7], 30: p30 > 0 ? p30 : CFG.PRICES[30] };
+}
+async function loadAdmUsers() {
+  const r = await sb.rpc('admin_list_users');
+  admUsers = r.error ? [] : (r.data || []);
+  return !r.error;
+}
+function adminLogin() {
+  if (me.role === 'admin') { location.hash = '#/admin/stats'; return; }
+  app.innerHTML = `<div class="panel" style="max-width:400px;margin:24px auto;border-top:4px solid var(--navy)">
+    <div style="text-align:center;font-size:2rem">🛡</div><h1 style="text-align:center">Administration</h1>
+    <p class="sub" style="text-align:center">Accès réservé aux administrateurs de ${esc(CFG.NAME)}.</p>
+    ${me.user ? `${msg('Le compte connecté n\'est pas un compte administrateur.', false)}<button class="btn line full" onclick="logout()">Se déconnecter</button>` : `
+    <form id="alg"><label for="ae">Adresse email</label><input id="ae" type="email" required autocomplete="username">
+      <label for="apw">Mot de passe</label><input id="apw" type="password" required autocomplete="current-password">
+      <div id="alm">${msg(flash, false)}</div><button class="btn full">Se connecter à l'administration</button></form>`}</div>`;
+  flash = '';
+  $('#alg')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({ email: $('#ae').value, password: $('#apw').value });
+    if (error) { $('#alm').innerHTML = msg(/banned|suspend/i.test(error.message) ? 'Ce compte est suspendu.' : 'Identifiants incorrects.', false); return; }
+    await refreshMe();
+    if (me.role !== 'admin') {
+      await sb.auth.signOut(); me = { user: null, role: null }; saved = [];
+      flash = 'Accès refusé : ce compte n\'est pas administrateur.'; adminLogin(); return;
+    }
+    location.hash = '#/admin/stats'; route();
+  });
+}
+function needAdmin() {
+  if (!me.user) { location.hash = '#/admin'; return false; }
+  if (me.role !== 'admin') { denyPage('Cet espace est réservé aux administrateurs.'); return false; }
+  return true;
+}
+function admShell(key, body) {
+  app.innerHTML = `<div class="adm-top"><b>🛡 Administration</b><span>${esc(me.user.email)}</span><button class="btn ghost sm" onclick="logout()">Déconnexion</button></div>
+  <div class="adm-tabs">${ADM.map(([k, l]) => `<a href="#/admin/${k}" class="${k === key ? 'on' : ''}">${l}</a>`).join('')}</div>${body}`;
+}
+function adminPage(key) {
+  if (!needAdmin()) return;
+  const pages = { stats: adminStats, offres: adminOffres, candidats: () => adminUsers('candidats'), entreprises: () => adminUsers('entreprises'),
+    candidatures: adminCandidatures, utilisateurs: () => adminUsers('utilisateurs'), moderation: adminModeration, parametres: adminParametres };
+  (pages[key] || adminStats)();
+}
+
+/* ---- Statistiques ---- */
+async function adminStats() {
+  const r = await sb.rpc('admin_stats');
+  if (r.error || !r.data) { admShell('stats', msg("Impossible de charger les statistiques. La mise à jour SQL de l'administration est-elle exécutée ?", false)); return; }
+  const s = r.data, w = s.weeks || [];
+  const hb = (rows) => rows.length ? rows.map(([l, n]) => { const m = Math.max(1, ...rows.map((x) => x[1])); return `<div class="hb"><span>${esc(l)}</span><div><i style="width:${Math.round(n / m * 100)}%"></i></div><b>${n}</b></div>`; }).join('') : '<p class="meta">Aucune donnée.</p>';
+  const chart = (k, color) => { const m = Math.max(1, ...w.map((x) => x[k]));
+    return `<div class="bars">${w.map((x) => `<div class="bcol"><div class="track"><div class="bar" style="height:${Math.round(x[k] / m * 100)}%;background:${color}" title="${x[k]}"></div></div><span>${esc(x.w)}</span></div>`).join('')}</div>`; };
+  const kpi = (n, l, href, hot) => `<${href ? `a href="${href}"` : 'div'} class="kpi ${hot ? 'hot' : ''}"><b>${n}</b><span>${l}</span></${href ? 'a' : 'div'}>`;
+  admShell('stats', `<div class="kpis">
+    ${kpi(s.users.candidates, 'candidats', '#/admin/candidats')}${kpi(s.users.recruiters, `recruteurs (${s.users.verified} vérifiés)`, '#/admin/entreprises')}
+    ${kpi(s.jobs.online, `offres en ligne sur ${s.jobs.total}`, '#/admin/offres')}${kpi(s.apps.total, `candidatures (+${s.apps.new7} en 7 j)`, '#/admin/candidatures')}
+    ${kpi(s.views, 'vues d\'offres')}${kpi(s.users.suspended, 'comptes suspendus', '#/admin/utilisateurs')}</div>
+  <h2>À traiter</h2><div class="kpis">${kpi(s.jobs.pending, 'offres en attente', '#/admin/offres', s.jobs.pending > 0)}
+    ${kpi(s.reports_open, 'signalements', '#/admin/moderation', s.reports_open > 0)}${kpi(s.boosts_pending, 'mises en avant à activer', '#/admin/moderation', s.boosts_pending > 0)}
+    ${kpi(s.jobs.featured, 'offres à la une')}</div>
+  <h2>Inscriptions</h2><div class="panel"><div class="facts" style="margin:0"><div><b>7 derniers jours</b>${s.users.new7}</div><div><b>30 derniers jours</b>${s.users.new30}</div></div></div>
+  <h2>Offres par type (publiées)</h2><div class="panel">${hb(Object.entries(s.by_type || {}).map(([k, n]) => [TYPES[k] || k, n]))}</div>
+  <h2>Régions les plus actives</h2><div class="panel">${hb((s.by_region || []).map((x) => [x.region, x.n]))}</div>
+  <h2>Candidatures par état</h2><div class="panel">${hb([['Nouvelles', s.apps.new], ['Retenues', s.apps.shortlisted], ['Non retenues', s.apps.rejected]])}</div>
+  <h2>Activité des 8 dernières semaines</h2>
+  <div class="panel"><b>Offres publiées</b>${chart('jobs', '#2563eb')}<b style="display:block;margin-top:14px">Candidatures</b>${chart('apps', '#0f2a52')}<b style="display:block;margin-top:14px">Inscriptions</b>${chart('users', '#16a34a')}</div>`);
+}
+
+/* ---- Offres ---- */
+async function adminOffres() {
+  await loadAdmUsers();
+  const uid = Object.fromEntries(admUsers.map((u) => [u.id, u]));
+  const all = (await sb.from('jobs').select('*').order('created_at', { ascending:false }).limit(1000)).data || [];
+  const count = (a) => all.filter((j) => j.approval === a).length;
+  const row = (j) => `<div class="item"><div class="grow"><b>${esc(j.title)}</b><span class="meta">${esc(j.company)} · ${esc(TYPES[j.type] || '')} · ${esc(j.region)} · ${fmtDate(j.created_at)}</span>
+    <span class="meta">Par ${esc(admName(uid[j.recruiter_id]))}${isFeatured(j) ? ' · ★ à la une' : ''}${j.open ? '' : ' · fermée'}</span>
+    <div class="row" style="margin-top:6px"><a class="btn line sm" href="#/offre/${j.id}">Voir</a><a class="btn line sm" href="#/modifier/${j.id}">Modifier</a>
+    ${j.approval !== 'approved' ? `<button class="btn sm" onclick="setApproval('${j.id}','approved')">Approuver</button>` : ''}
+    ${j.approval !== 'rejected' ? `<button class="btn danger sm" onclick="setApproval('${j.id}','rejected')">Refuser</button>` : ''}
+    ${j.approval === 'approved' ? `<button class="btn line sm" onclick="setFeatured('${j.id}',${!isFeatured(j)})">${isFeatured(j) ? 'Retirer de la une' : '★ À la une'}</button>` : ''}
+    <button class="btn danger sm" onclick="removeJob('${j.id}')">Supprimer</button></div></div></div>`;
+  admShell('offres', `<div class="tabs">${[['pending', 'En attente'], ['approved', 'Publiées'], ['rejected', 'Refusées']]
+    .map(([k, l]) => `<button class="btn ${gTab === k ? '' : 'line'} sm" onclick="gTab='${k}';route()">${l} (${count(k)})</button>`).join('')}</div>
+    <input id="aq" placeholder="Rechercher une offre ou une entreprise…" style="margin-bottom:8px"><div id="alist"></div>`);
+  const paint = () => {
+    const q = $('#aq').value.trim().toLowerCase();
+    const list = all.filter((j) => j.approval === gTab && (!q || `${j.title} ${j.company}`.toLowerCase().includes(q)));
+    $('#alist').innerHTML = list.length ? list.map(row).join('') : '<p class="meta">Aucune offre dans cette liste.</p>';
+  };
+  $('#aq').addEventListener('input', paint); paint();
+}
+async function setApproval(id, approval) { if (admErr(await sb.from('jobs').update({ approval }).eq('id', id))) return; jobs = null; route(); }
+async function setFeatured(id, val) { if (admErr(await sb.from('jobs').update({ featured: val, featured_until: null }).eq('id', id))) return; jobs = null; route(); }
+
+/* ---- Candidats, entreprises, utilisateurs ---- */
+function userRow(u) {
+  const rec = u.role === 'recruiter', tag = u.role === 'admin' ? 'Admin' : rec ? (ORG[u.org_type] || 'Entreprise') : 'Candidat';
+  const prot = u.role === 'admin' || u.id === me.user.id;
+  return `<div class="panel" style="margin-bottom:10px${u.suspended ? ';border-color:#fca5a5;background:#fff7f7' : ''}">
+    <div class="row" style="justify-content:space-between"><b>${esc(admName(u))}</b><span><span class="tag">${tag}</span> ${u.suspended ? '<span class="st late">Suspendu</span>' : ''} ${u.verified ? '<span class="tag ok">✔ Vérifié</span>' : ''}</span></div>
+    <p class="meta">✉ ${esc(u.email)}${u.whatsapp ? ' · 📞 ' + esc(u.whatsapp) : ''}${u.region ? ' · 📍 ' + esc(u.region) : ''}${u.headline ? ' · ' + esc(u.headline) : ''}</p>
+    ${rec && u.name ? `<p class="meta">Contact : ${esc(u.name)}</p>` : ''}
+    <p class="meta">Inscrit le ${fmtDate(u.created_at)}${u.last_sign_in_at ? ' · dernière connexion ' + fmtDate(u.last_sign_in_at) : ''} · ${rec ? u.jobs_count + ' offre(s)' : u.apps_count + ' candidature(s)'}${u.has_cv ? ' · CV en ligne' : ''}</p>
+    <div id="u-${u.id}"></div>
+    <div class="row" style="margin-top:8px">
+      ${u.role === 'candidate' && u.has_cv ? `<button class="btn line sm" onclick="admShowCv('${u.id}')">Voir le CV</button>` : ''}
+      ${u.role === 'candidate' ? `<button class="btn line sm" onclick="admCandApps('${u.id}')">Candidatures</button>` : ''}
+      ${rec ? `<a class="btn line sm" href="#/entreprise/${u.id}">Page entreprise</a><button class="btn ${u.verified ? 'line' : ''} sm" onclick="setVerified('${u.id}',${!u.verified})">${u.verified ? 'Retirer le badge' : '✔ Vérifier'}</button>` : ''}
+      ${prot ? '' : (u.suspended ? `<button class="btn sm" onclick="admSuspend('${u.id}',false)">Réactiver</button>` : `<button class="btn danger sm" onclick="admSuspend('${u.id}',true)">Suspendre</button>`)}
+      ${prot ? '' : `<button class="btn danger sm" onclick="admDelete('${u.id}')">Supprimer</button>`}</div></div>`;
+}
+async function adminUsers(kind) {
+  const ok = await loadAdmUsers();
+  const base = { candidats: ['candidate'], entreprises: ['recruiter'], utilisateurs: ['candidate', 'recruiter', 'admin'] }[kind];
+  const mine = admUsers.filter((u) => base.includes(u.role));
+  const chips = kind === 'utilisateurs' ? [['', 'Tous'], ['candidate', 'Candidats'], ['recruiter', 'Entreprises'], ['admin', 'Admins'], ['suspended', 'Suspendus']] : [['', 'Tous'], ['suspended', 'Suspendus']];
+  admShell(kind, `${ok ? '' : msg("Liste indisponible. La mise à jour SQL de l'administration est-elle exécutée ?", false)}
+    <div class="seg" id="uchips">${chips.map(([k, l]) => `<button type="button" data-r="${k}" class="${admRole === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <input id="uq" placeholder="Rechercher (nom, email, téléphone, région)…" value="${esc(admQ)}" style="margin:10px 0">
+    <p class="meta" id="ucnt"></p><div id="ulist"></div>`);
+  const paint = () => {
+    const q = admQ.trim().toLowerCase();
+    const list = mine.filter((u) => (!admRole || (admRole === 'suspended' ? u.suspended : u.role === admRole))
+      && (!q || `${admName(u)} ${u.email} ${u.whatsapp || ''} ${u.region || ''} ${u.name || ''} ${u.company || ''}`.toLowerCase().includes(q)));
+    $('#ucnt').textContent = `${list.length} compte(s)`;
+    $('#ulist').innerHTML = list.length ? list.slice(0, 100).map(userRow).join('') : '<p class="meta">Aucun compte.</p>';
+  };
+  $('#uq').addEventListener('input', () => { admQ = $('#uq').value; paint(); });
+  $('#uchips').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-r]'); if (!b) return;
+    admRole = b.dataset.r; $('#uchips').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); paint();
+  });
+  paint();
+}
+async function admShowCv(id) {
+  const u = admUsers.find((x) => x.id === id), box = $('#u-' + id);
+  const cv = (await sb.from('profiles').select('cv_data').eq('id', id).maybeSingle()).data?.cv_data;
+  if (!box) return;
+  if (!cv) { box.innerHTML = '<p class="meta">Aucun CV en ligne.</p>'; return; }
+  box.innerHTML = `<div class="panel" style="margin-top:10px;background:#f8fafc">${cvViewHTML(cv)}<button class="btn sm" style="margin-top:10px" onclick="admCvPdf('${id}')">Télécharger en PDF</button></div>`;
+  box.dataset.cv = JSON.stringify(cv);
+}
+function admCvPdf(id) {
+  const u = admUsers.find((x) => x.id === id), box = $('#u-' + id);
+  cvPDF(JSON.parse(box.dataset.cv), { name: u.name, phone: u.whatsapp, email: u.email, region: u.region });
+}
+function admCandApps(id) { admAppFilter = id; location.hash = '#/admin/candidatures'; }
+async function admSuspend(id, val) {
+  let reason = '';
+  if (val) {
+    reason = prompt('Motif de la suspension (conservé dans le journal) :');
+    if (reason === null) return;
+    if (!confirm('Suspendre ce compte ? Il ne pourra plus se connecter et ses offres seront masquées.')) return;
+  }
+  if (admErr(await sb.rpc('admin_set_suspended', { p_user: id, p_val: val, p_reason: reason }))) return;
+  jobs = null; route();
+}
+async function admDelete(id) {
+  if (!confirm('Supprimer définitivement ce compte et toutes ses données (offres, candidatures) ?')) return;
+  if (!confirm('Cette action est irréversible. Confirmer la suppression ?')) return;
+  if (admErr(await sb.rpc('admin_delete_user', { p_user: id }))) return;
+  jobs = null; route();
+}
+async function setVerified(uid, val) { if (admErr(await sb.rpc('admin_set_verified', { p_user: uid, p_val: val }))) return; jobs = null; route(); }
+
+/* ---- Candidatures ---- */
+async function adminCandidatures() {
+  await loadAdmUsers();
+  const uid = Object.fromEntries(admUsers.map((u) => [u.id, u]));
+  let q = sb.from('applications').select('*, jobs(title,company)').order('created_at', { ascending:false }).limit(300);
+  if (admAppFilter) q = q.eq('candidate_id', admAppFilter);
+  const rows = (await q).data || [];
+  curApps = Object.fromEntries(rows.map((r) => [r.id, r]));
+  admShell('candidatures', `${admAppFilter ? `<div class="msg" style="background:#eef2ff">Candidatures de ${esc(admName(uid[admAppFilter]))} <button class="btn line sm" onclick="admAppFilter='';route()">Voir toutes</button></div>` : ''}
+    <div class="row"><div><select id="as"><option value="">Tous les états</option>${Object.entries(APP_STATUS).map(([k, l]) => `<option value="${k}" ${admAppStatus === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div><input id="aq" placeholder="Candidat, offre, entreprise…"></div></div><p class="meta" id="acnt" style="margin:10px 0"></p><div id="alist"></div>`);
+  const paint = () => {
+    const q = $('#aq').value.trim().toLowerCase(); admAppStatus = $('#as').value;
+    const list = rows.filter((r) => (!admAppStatus || r.status === admAppStatus) && (!q || `${r.cand_name} ${r.jobs?.title || ''} ${r.jobs?.company || ''} ${r.cand_email || ''}`.toLowerCase().includes(q)));
+    $('#acnt').textContent = `${list.length} candidature(s)`;
+    $('#alist').innerHTML = list.length ? list.slice(0, 100).map((r) => `<div class="panel" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${esc(r.cand_name)}</b>
+      <span class="st ${r.status === 'shortlisted' ? 'ok' : r.status === 'rejected' ? 'late' : 'wait'}">${esc(APP_STATUS[r.status] || '')}</span></div>
+      <p class="meta">pour <a href="#/offre/${r.job_id}" style="text-decoration:underline">${esc(r.jobs?.title || 'Offre retirée')}</a> · ${esc(r.jobs?.company || '')} · ${fmtDate(r.created_at)}</p>
+      <p class="meta">📞 ${esc(r.cand_phone)}${r.cand_email ? ' · ✉ ' + esc(r.cand_email) : ''}</p>
+      ${r.message ? `<p class="txt">${esc(r.message)}</p>` : ''}<div id="cv-${r.id}"></div>
+      <div class="row" style="margin-top:8px">${r.cv_data ? `<button class="btn line sm" onclick="showCv('${r.id}')">CV en ligne</button>` : ''}
+      ${r.cv_link ? `<a class="btn line sm" target="_blank" rel="noopener" href="${esc(httpUrl(r.cv_link))}">CV (lien)</a>` : ''}</div></div>`).join('') : '<p class="meta">Aucune candidature.</p>';
+  };
+  $('#aq').addEventListener('input', paint); $('#as').addEventListener('change', paint); paint();
+}
+
+/* ---- Modération ---- */
+async function adminModeration() {
+  await loadAdmUsers();
+  const uid = Object.fromEntries(admUsers.map((u) => [u.id, u]));
+  const [br, rr] = await Promise.all([
+    sb.from('boost_requests').select('*, jobs(title,company)').eq('status', 'pending').order('created_at', { ascending:false }),
+    sb.from('reports').select('*, jobs(title,company,recruiter_id)').eq('resolved', false).order('created_at', { ascending:false })]);
+  const boosts = br.data || [], reps = rr.data || [];
+  admShell('moderation', `<h2 style="margin-top:0">Signalements (${reps.length})</h2>
+  ${reps.length ? reps.map((r) => { const rid = r.jobs?.recruiter_id; return `<div class="item"><div class="grow"><b>${esc(r.jobs?.title || 'Offre')}</b>
+    <span class="meta">${esc(r.jobs?.company || '')} · signalée le ${fmtDate(r.created_at)}${rid ? ' · par ' + esc(admName(uid[rid])) : ''}</span><p class="txt">${esc(r.reason)}</p>
+    <div class="row" style="margin-top:6px"><a class="btn line sm" href="#/offre/${r.job_id}">Voir l'offre</a>
+    <button class="btn danger sm" onclick="resolveReport('${r.id}',true,'${r.job_id}')">Retirer l'offre</button>
+    ${rid ? `<button class="btn danger sm" onclick="admSuspend('${rid}',true)">Suspendre l'entreprise</button>` : ''}
+    <button class="btn line sm" onclick="resolveReport('${r.id}',false,'${r.job_id}')">Ignorer</button></div></div></div>`; }).join('') : '<p class="meta">Aucun signalement.</p>'}
+  <h2>Mises en avant à activer (${boosts.length})</h2>
+  ${boosts.length ? boosts.map((b) => `<div class="item"><div class="grow"><b>${esc(b.jobs?.title || 'Offre')}</b>
+    <span class="meta">${b.days} jours · ${money(b.amount)} · ${esc(b.method)} · réf. ${esc(b.reference)} · ${fmtDate(b.created_at)}</span>
+    <div class="row" style="margin-top:6px"><button class="btn sm" onclick="activateBoost('${b.id}')">Paiement reçu : activer</button><button class="btn danger sm" onclick="rejectBoost('${b.id}')">Refuser</button></div></div></div>`).join('') : '<p class="meta">Aucune demande en attente.</p>'}`);
+}
+async function activateBoost(id) { if (admErr(await sb.rpc('admin_activate_boost', { p_id: id }))) return; jobs = null; route(); }
+async function rejectBoost(id) { if (admErr(await sb.rpc('admin_reject_boost', { p_id: id }))) return; route(); }
+async function resolveReport(id, remove, jobId) {
+  if (remove && admErr(await sb.from('jobs').update({ approval: 'rejected' }).eq('id', jobId))) return;
+  if (admErr(await sb.from('reports').update({ resolved: true }).eq('id', id))) return;
+  jobs = null; route();
+}
+
+/* ---- Paramètres et administrateurs ---- */
+async function adminParametres() {
+  await Promise.all([loadAdmUsers(), loadSettings()]);
+  const logs = (await sb.from('admin_logs').select('*').order('created_at', { ascending:false }).limit(30)).data || [];
+  const admins = admUsers.filter((u) => u.role === 'admin'), S = siteSettings;
+  admShell('parametres', `<h2 style="margin-top:0">Paramètres du site</h2>
+  <form id="stf" class="panel"><label for="s_w">WhatsApp de contact (avec l'indicatif, ex. 22654912860)</label><input id="s_w" value="${esc(S.whatsapp || CFG.WHATSAPP)}">
+    <label for="s_e">Email de contact</label><input id="s_e" type="email" value="${esc(S.email)}">
+    <label for="s_h">Horaires</label><input id="s_h" value="${esc(S.horaires)}" placeholder="Ex. Lundi au samedi, 8 h à 18 h">
+    <label for="s_a">Adresse</label><input id="s_a" value="${esc(S.adresse)}">
+    <h2>Mise en avant payante</h2>
+    <label for="s_o">Opérateur de paiement</label><input id="s_o" value="${esc(S.pay_operator || CFG.PAY_OPERATOR)}">
+    <label for="s_n">Numéro de paiement</label><input id="s_n" value="${esc(S.pay_number || CFG.PAY_NUMBER)}">
+    <div class="row"><div><label for="s_7">Prix 7 jours (FCFA)</label><input id="s_7" type="number" inputmode="numeric" value="${esc(S.price_7 || CFG.PRICES[7])}"></div>
+    <div><label for="s_30">Prix 30 jours (FCFA)</label><input id="s_30" type="number" inputmode="numeric" value="${esc(S.price_30 || CFG.PRICES[30])}"></div></div>
+    <div id="stm"></div><button class="btn full">Enregistrer les paramètres</button></form>
+  <h2>Administrateurs (${admins.length})</h2>
+  ${admins.map((a) => `<div class="item"><div class="grow"><b>${esc(a.email)}</b><span class="meta">${esc(a.name || '')} · depuis le ${fmtDate(a.created_at)}${a.id === me.user.id ? ' · vous' : ''}</span></div>
+    ${a.id === me.user.id ? '' : `<button class="btn danger sm" onclick="admRemoveAdmin('${esc(a.email)}')">Retirer</button>`}</div>`).join('')}
+  <form id="adf" class="panel" style="margin-top:10px"><label for="ad_e">Ajouter un administrateur (le compte doit déjà exister)</label><input id="ad_e" type="email" required placeholder="email@exemple.com">
+    <div id="adm_m"></div><button class="btn sm" style="margin-top:10px">Donner les droits d'administrateur</button></form>
+  <h2>Journal d'activité</h2>
+  ${logs.length ? logs.map((l) => `<div class="item" style="padding:8px 0"><div class="grow"><b>${esc(l.action)}</b><span class="meta">${esc(l.admin_email || '')} · ${new Date(l.created_at).toLocaleString('fr-FR')}</span>
+    ${l.detail ? `<span class="meta">${esc(l.detail)}</span>` : ''}</div></div>`).join('') : '<p class="meta">Aucune action enregistrée.</p>'}
+  <div class="msg" style="background:#eef2ff;color:var(--ink);margin-top:16px"><b>Sécurité</b> : utilisez un mot de passe long et unique, ne le partagez pas, et ne donnez les droits d'administrateur qu'à des personnes de confiance.</div>`);
+  $('#stf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pairs = [['whatsapp', $('#s_w').value.replace(/\D/g, '')], ['email', $('#s_e').value.trim()], ['horaires', $('#s_h').value.trim()], ['adresse', $('#s_a').value.trim()],
+      ['pay_operator', $('#s_o').value.trim()], ['pay_number', $('#s_n').value.replace(/\D/g, '')], ['price_7', $('#s_7').value], ['price_30', $('#s_30').value]];
+    for (const [k, v] of pairs) { const r = await sb.rpc('admin_save_settings', { p_key: k, p_value: v }); if (r.error) { $('#stm').innerHTML = msg("L'enregistrement a échoué : " + r.error.message, false); return; } }
+    await loadSettings(); $('#stm').innerHTML = msg('Paramètres enregistrés.');
+  });
+  $('#adf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const r = await sb.rpc('admin_set_admin', { p_email: $('#ad_e').value, p_make: true });
+    if (r.error) { $('#adm_m').innerHTML = msg(r.error.message.includes('aucun compte') ? 'Aucun compte avec cet email. La personne doit d\'abord s\'inscrire sur le site.' : "L'opération a échoué.", false); return; }
+    route();
+  });
+}
+async function admRemoveAdmin(email) {
+  if (!confirm('Retirer les droits d\'administrateur à ' + email + ' ?')) return;
+  if (admErr(await sb.rpc('admin_set_admin', { p_email: email, p_make: false }))) return;
+  route();
+}
+
+let curKey = '';
+window.addEventListener('hashchange', route);
+Promise.all([refreshMe(), loadSettings()]).then(route, route);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
